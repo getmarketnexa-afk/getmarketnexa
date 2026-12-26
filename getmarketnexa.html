@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GetMarketNexa</title>
+<meta name="claude:search" content="Stage 1 of GetMarketNexa, a digital marketing website and dashboard for small businesses and freelancers. It has draft public pages, marketing calculators, a UTM link builder and a content calendar, in navy, indigo and teal.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--bg:#fff;--card:#f3f5fb;--ink:#101a3a;--mute:#525b7a;--line:#d9deee;--brand:#4338ca;--teal:#0f766e;--navy:#0b1537;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1537;--card:#14214a;--ink:#eef1ff;--mute:#b0b9dc;--line:#2b3a6b;--brand:#6366f1;--teal:#2dd4bf;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1537;--card:#14214a;--ink:#eef1ff;--mute:#b0b9dc;--line:#2b3a6b;--brand:#6366f1;--teal:#2dd4bf;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+a{color:inherit}header,main,footer{max-width:1040px;margin:auto;padding:16px}
+header,nav,.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}header{justify-content:space-between}
+.logo{display:flex;gap:8px;align-items:center;font-weight:800;font-size:1.2rem;text-decoration:none}
+nav a{text-decoration:none}h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.08;letter-spacing:-.02em;margin:32px 0 16px}
+p{max-width:68ch}.mute{color:var(--mute)}
+button,.btn{font:inherit;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.5;cursor:not-allowed}.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+input,select{font:inherit;width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+label{display:block;font-size:.9rem;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:20px 0}
+.box{background:var(--card);border-radius:12px;padding:18px}.box h3{margin:0 0 6px}
+.note{border-left:4px solid var(--teal);padding:8px 12px;background:var(--card)}
+.app{display:flex;gap:20px;align-items:flex-start}.side{display:flex;flex-direction:column;gap:10px;width:180px;flex:none}.side.closed a{display:none}.side.closed{width:auto}.work{flex:1;min-width:0}
+output{display:block;font-weight:700;color:var(--teal);margin-top:8px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);margin-top:40px;font-size:.9rem}
+@media(max-width:640px){.app{flex-direction:column}.side,.work{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#4338ca"/><path d="M8 22V8l14 14V8" stroke="#5eead4" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>GetMarketNexa</a>
+<nav><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#login">Log in</a><a class="btn" href="#app">Open dashboard preview</a><button class="ghost" id="theme">Light / dark</button></nav>
+</header>
+<main id="main"></main>
+<footer><nav><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Service</a><a href="#refunds">Refund Policy</a><a href="#owner">Owner Admin</a></nav></footer>
+<script>
+const $=s=>document.querySelector(s);
+const load=()=>{try{return JSON.parse(localStorage.gmnPosts)||[]}catch(e){return[]}};
+let posts=load(), cur='INR', yearly=false, open=true, editing=null;
+const save=()=>{try{localStorage.gmnPosts=JSON.stringify(posts)}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const box=(h,t)=>`<div class="box"><h3>${h}</h3><p class="mute">${t}</p></div>`;
+const legal=(t,items)=>`<h1>${t}</h1><p class="note">Draft. A qualified person must review this before launch.</p><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+const account=(t,fields)=>`<h1>${t}</h1><p class="note">Accounts are not connected yet. They arrive in Stage 2, so please do not enter a password.</p><div class="box" style="max-width:420px">${fields.map(f=>`<label>${f}<input disabled></label>`).join('')}<button disabled>${t}</button></div>`;
+const calcs=[
+['ROI %',['Money earned','Money spent'],(a,b)=>(a-b)/b*100],
+['ROAS (times)',['Sales from ads','Ad spend'],(a,b)=>a/b],
+['CTR %',['Clicks','Views'],(a,b)=>a/b*100],
+['Cost per click',['Ad spend','Clicks'],(a,b)=>a/b],
+['Cost per 1,000 views',['Ad spend','Views'],(a,b)=>a/b*1000],
+['Cost per customer (CPA)',['Ad spend','Customers won'],(a,b)=>a/b],
+['Conversion rate %',['Customers won','Visitors'],(a,b)=>a/b*100],
+['Campaign budget',['Customers you want','Expected cost per customer'],(a,b)=>a*b],
+['Break-even sales (units)',['Fixed cost','Profit per unit'],(a,b)=>Math.ceil(a/b)]];
+const side=body=>`<div class="app"><aside class="side ${open?'':'closed'}"><button class="ghost" id="menu" aria-label="Show or hide menu">☰</button><a href="#app">Dashboard</a><a href="#studio">Content Studio</a><a href="#calendar">Calendar</a><a href="#calculators">Calculators</a></aside><section class="work">${body}</section></div>`;
+const pages={
+home:()=>`<h1>Plan your marketing<br>without the guesswork</h1><p class="mute">All-in-One Digital Marketing Platform for small businesses and freelancers. We are building it step by step.</p><p class="row"><a class="btn" href="#calculators">Try the calculators</a><a class="btn ghost" href="#calendar">Plan your posts</a></p><div class="grid">${box('Shops and restaurants','Plan offers and festival posts in one calendar.')}${box('Freelancers','Work out campaign costs and returns for your clients.')}</div>`,
+features:()=>`<h1>Features</h1><div class="grid">${box('Calculators and UTM links','Available in this preview.')}${box('Content calendar','Available in this preview. It plans posts and does not publish them.')}${box('Accounts and Owner Admin','Coming in Stage 2.')}${box('Content Studio and QR codes','Coming in Stage 3.')}${box('AI assistant and subscriptions','Coming in Stage 4.')}</div>`,
+pricing:()=>{const p={INR:['₹499','₹1,499','₹3,999','₹4,990','₹14,990','₹39,990'],USD:['$9','$29','$79','$90','$290','$790']}[cur];return `<h1>Pricing</h1><p class="note">Draft prices. Payments are not open.</p><p class="row"><button id="cur">Currency: ${cur}</button><button id="per">Billing: ${yearly?'Yearly':'Monthly'}</button></p><div class="grid">${['Starter','Business','Agency'].map((n,i)=>box(n,`<b>${p[i+(yearly?3:0)]}</b> per ${yearly?'year':'month'}`)).join('')}</div>`},
+about:()=>`<h1>About</h1><p>GetMarketNexa aims to give small businesses and freelancers simple marketing tools in one place. Other industries will follow.</p>`,
+contact:()=>`<h1>Contact</h1><p>A contact form and email address are not set up yet.</p>`,
+register:()=>account('Create account',['Name','Email','Password']),
+login:()=>account('Log in',['Email','Password'])+`<p><a href="#register">Create an account</a></p>`,
+owner:()=>`<h1>Owner Admin</h1><p class="note">Secure owner login comes in Stage 2. No admin data is shown until it can be protected.</p>`,
+privacy:()=>legal('Privacy Policy',['This preview does not send your entries to our servers.','Calendar posts are saved only in your browser.','The policy will be rewritten before accounts and payments open.']),
+terms:()=>legal('Terms of Service',['This is an early preview with no guarantee of availability.','Check calculator results before spending money.','Do not use the service for unlawful or misleading marketing.']),
+refunds:()=>legal('Refund Policy',['No payments are being accepted.','Refund rules will be published before paid plans open.']),
+app:()=>side(`<h1>Dashboard</h1><p class="note">Preview only. There are no accounts or subscriptions yet.</p><div class="grid">${box('Planned posts',posts.length?posts.length+' saved in this browser':'None yet. <a href="#calendar">Add your first post</a>.')}${box('Subscription','No plan. Payments are not open.')}</div>`),
+studio:()=>side(`<h1>Content Studio</h1><p>Writing tools and the AI assistant are not built yet. They arrive in Stages 3 and 4, and we will discuss AI costs before connecting anything.</p>`),
+calendar:()=>{const e=posts.find(p=>p.id===editing)||{};return side(`<h1>Content calendar</h1><p class="mute">Saved in this browser only. Nothing is published.</p><form id="pf" class="box"><label>Post idea<input name="t" required value="${esc(e.t||'')}"></label><label>Date<input type="date" name="d" required value="${e.d||''}"></label><label>Platform<select name="p">${['Instagram','Facebook','WhatsApp','LinkedIn','YouTube','X'].map(x=>`<option ${x===e.p?'selected':''}>${x}</option>`).join('')}</select></label><label>Status<select name="s">${['Idea','Draft','Ready','Posted by me'].map(x=>`<option ${x===e.s?'selected':''}>${x}</option>`).join('')}</select></label><button>${editing?'Save changes':'Add post'}</button></form>${[...posts].sort((a,b)=>a.d.localeCompare(b.d)).map(p=>`<div class="box" style="margin-top:10px"><b>${esc(p.d)}</b> ${esc(p.p)}, ${esc(p.s)}<p>${esc(p.t)}</p><button data-edit="${p.id}">Edit or move</button> <button class="ghost" data-del="${p.id}">Delete</button></div>`).join('')}`)},
+calculators:()=>side(`<h1>Calculators</h1><div class="grid">${calcs.map((c,i)=>`<div class="box calc" data-i="${i}"><h3>${c[0]}</h3>${c[1].map(l=>`<label>${l}<input type="number" min="0" step="any"></label>`).join('')}<output>Enter both numbers</output></div>`).join('')}<div class="box" id="utm"><h3>UTM link builder</h3>${[['url','Website address (https://…)'],['utm_source','Source, e.g. instagram'],['utm_medium','Medium, e.g. social'],['utm_campaign','Campaign name']].map(f=>`<label>${f[1]}<input name="${f[0]}"></label>`).join('')}<output>Fill in all four boxes</output></div></div>`)};
+function show(){const k=location.hash.slice(1);$('#main').innerHTML=(pages[k]||pages.home)();scrollTo(0,0)}
+addEventListener('hashchange',show);
+document.addEventListener('input',ev=>{const c=ev.target.closest('.calc');if(c){const v=[...c.querySelectorAll('input')].map(x=>x.value),n=v.map(Number),r=calcs[c.dataset.i][2](...n),o=c.querySelector('output');o.textContent=v.includes('')?'Enter both numbers':n.some(x=>x<0)?'Use numbers of 0 or more':!isFinite(r)?'The second number must be above 0':r.toLocaleString(undefined,{maximumFractionDigits:2})}
+const u=ev.target.closest('#utm');if(u){const f=[...u.querySelectorAll('input')],o=u.querySelector('output');if(f.some(x=>!x.value.trim()))return o.textContent='Fill in all four boxes';try{const l=new URL(f[0].value.trim());if(!/^https?:$/.test(l.protocol))throw 0;f.slice(1).forEach(x=>l.searchParams.set(x.name,x.value.trim()));o.textContent=l.href}catch(e){o.textContent='Start the address with https://'}}});
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+if(b.id==='theme'){const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'}
+else if(b.id==='menu'){open=!open;b.parentNode.classList.toggle('closed')}
+else if(b.id==='cur'){cur=cur==='INR'?'USD':'INR';show()}
+else if(b.id==='per'){yearly=!yearly;show()}
+else if(b.dataset.edit){editing=+b.dataset.edit;show()}
+else if(b.dataset.del){posts=posts.filter(p=>p.id!==+b.dataset.del);editing=null;save();show()}});
+document.addEventListener('submit',ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));d.id=editing||Date.now();posts=posts.filter(p=>p.id!==d.id).concat(d);editing=null;save();show()});
+show();
+</script>
+</body>
+</html>
