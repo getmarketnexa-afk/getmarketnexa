@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,140 +6,66 @@
 <title>GetMarketNexa</title>
 <meta name="description" content="GetMarketNexa - All-in-One Digital Marketing Platform">
 <style>
-:root{--bg:#fff;--card:#f3f5fb;--ink:#101a3a;--mute:#525b7a;--line:#d9deee;--brand:#4338ca;--teal:#0f766e}
-:root[data-theme=dark]{--bg:#0b1537;--card:#14214a;--ink:#eef1ff;--mute:#b0b9dc;--line:#2b3a6b;--brand:#6366f1;--teal:#2dd4bf;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
-a{color:inherit}
-header,main,footer{max-width:1100px;margin:auto;padding:16px}
-header,nav,.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-header{justify-content:space-between}
-.logo{font-weight:800;font-size:1.25rem;text-decoration:none}
-nav a{text-decoration:none}
-h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1}
-p{max-width:70ch}
+:root{--bg:#f8faff;--card:#fff;--ink:#101a3a;--mute:#525b7a;--line:#dfe4f4;--brand:#4338ca;--teal:#0f766e}
+:root[data-theme=dark]{--bg:#081030;--card:#121d47;--ink:#eef1ff;--mute:#b0b9dc;--line:#2b3a6b;--teal:#2dd4bf;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,rgba(79,70,229,.1),transparent 500px),var(--bg);min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+a{color:inherit}header,main,footer{max-width:1100px;margin:auto;padding:16px}
+header,nav,.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}header{justify-content:space-between}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.25rem;text-decoration:none}nav a{text-decoration:none}
+h1{font-size:clamp(1.8rem,5vw,3.1rem);line-height:1.12;letter-spacing:-.02em}
 .mute{color:var(--mute)}
-button,.btn{font:inherit;background:var(--brand);color:white;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button,.btn{font:inherit;font-weight:600;background:linear-gradient(135deg,#4338ca,#0f766e);color:#fff;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block}
 .ghost{background:none;color:var(--ink);border:1px solid var(--line)}
-input,select{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-label{display:block;margin:12px 0;font-size:.92rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}
-.box{background:var(--card);border-radius:12px;padding:18px}
-.box h3{margin-top:0}
-.note{border-left:4px solid var(--teal);padding:10px 14px;background:var(--card)}
+input,select,textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+label{display:block;margin:10px 0;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin:20px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px;box-shadow:0 8px 24px rgba(16,26,58,.06);min-width:0;overflow-wrap:anywhere}
+.grid>.box{margin:0}.box h3{margin-top:0}
+.hero{background:linear-gradient(135deg,#0b1537,#312e81 65%,#0f766e);color:#fff;border-radius:22px;padding:clamp(20px,6vw,60px)}
+.hero .ghost{color:#fff}
 .app{display:flex;gap:20px;align-items:flex-start}
-.side{display:flex;flex-direction:column;gap:12px;width:180px;flex:none}
-.side a{padding:7px;text-decoration:none;border-radius:7px}
-.side a:hover{background:var(--card)}
-.work{flex:1;min-width:0}
-output{display:block;font-weight:700;color:var(--teal);margin-top:8px;overflow-wrap:anywhere}
-footer{border-top:1px solid var(--line);margin-top:40px}
-.status{padding:12px;background:var(--card);border-radius:8px;margin:12px 0}
-.hidden{display:none!important}
+.side{display:flex;flex-direction:column;gap:6px;width:215px;flex:none;background:#0b1537;color:#fff;padding:14px;border-radius:16px}
+.side a{padding:7px;text-decoration:none;border-radius:7px}.side a:hover{background:#26346b}.side .ghost{color:#fff}
+.side.closed{width:auto}.side.closed>:not(#menu){display:none}
+.work{flex:1;min-width:0}output{display:block;font-weight:700;color:var(--teal);margin:8px 0}
+footer{border-top:1px solid var(--line);margin-top:40px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
 @media(max-width:650px){.app{flex-direction:column}.side,.work{width:100%}}
 </style>
 </head>
 <body>
-
 <header>
-<a class="logo" href="#home">◆ GetMarketNexa</a>
-<nav>
-<a href="#features">Features</a>
-<a href="#pricing">Pricing</a>
-<a href="#about">About</a>
-<a href="#contact">Contact</a>
-<a href="#login">Log in</a>
-<a class="btn" href="#register">Register</a>
-<button class="ghost" id="theme">Light / Dark</button>
-</nav>
+<a class="logo" href="#home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#0b1537" stroke="#818cf8"/><path d="M8 24L15 14L20 19L26 10" fill="none" stroke="#2dd4bf" stroke-width="3"/></svg>GetMarketNexa</a>
+<nav><a href="#home">Home</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#app">Dashboard</a><a href="#login">Log in</a><a class="btn" href="#register">Register</a><button class="ghost" id="theme">Light / Dark</button></nav>
 </header>
-
-<main id="main"></main>
-
-<footer>
-<nav>
-<a href="#privacy">Privacy Policy</a>
-<a href="#terms">Terms</a>
-<a href="#refunds">Refund Policy</a>
-<a href="#owner">Owner Admin</a>
-</nav>
-<p class="mute">© GetMarketNexa</p>
-</footer>
-
+<main id="main"><p>Loading…</p></main>
+<footer><p><strong>GetMarketNexa</strong><br>All-in-One Digital Marketing Platform</p><nav><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a><a href="#refunds">Refund Policy</a><a href="#owner">Owner Admin</a></nav></footer>
 <script type="module">
-import { createClient } from
-'https://esm.sh/@supabase/supabase-js@2';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const supabase=createClient('https://pxzvmmvmhfwwlhbgopzr.supabase.co','sb_publishable_iJrSmzvoQdOerwjeaROHXA_WCApU2_F');
 
-const SUPABASE_URL =
-'https://pxzvmmvmhfwwlhbgopzr.supabase.co';
-
-const SUPABASE_PUBLISHABLE_KEY =
-'sb_publishable_iJrSmzvoQdOerwjeaROHXA_WCApU2_F';
-
-const supabase = createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
-
-const $ = s => document.querySelector(s);
-
-let currentUser = null;
-let currentProfile = null;
-let posts = loadPosts();
-let editing = null;
-let currency = 'INR';
-let yearly = false;
-let menuOpen = true;
-
-function loadPosts(){
-  try {
-    return JSON.parse(localStorage.getItem('gmnPosts') || '[]');
-  } catch {
-    return [];
-  }
-}
-
-function savePosts(){
-  localStorage.setItem('gmnPosts',JSON.stringify(posts));
-}
-
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,c=>({
-    '&':'&amp;','<':'&lt;','>':'&gt;',
-    '"':'&quot;',"'":'&#39;'
-  })[c]);
-}
-
-function box(title,description){
-  return `<div class="box"><h3>${title}</h3><p class="mute">${description}</p></div>`;
-}
-
-function message(text){
-  const el = $('#message');
-  if(el) el.textContent = text;
-}
-
-function showMessage(text){
-  return `<div class="status" id="message" role="status">${escapeHTML(text)}</div>`;
-}
+const $=s=>document.querySelector(s);
+const read=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}};
+const write=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{alert('This browser could not save.');return false}};
+let user=null,profile=null,editing=null,menuOpen=true,region=0,busy=false;
+let posts=[];try{posts=JSON.parse(read('gmnPosts','[]'))||[]}catch{}
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const box=(t,d)=>`<div class="box"><h3>${t}</h3><p class="mute">${d}</p></div>`;
+const status='<p id="message" role="status"></p>';
+const say=t=>{const e=$('#message');if(e)e.textContent=t};
+const field=(label,name,type,extra='')=>`<label>${label}<input name="${name}" type="${type}" required ${extra}></label>`;
+const form=(id,fields,button)=>`<div class="box" style="max-width:450px"><form id="${id}">${fields}<button>${button}</button></form>${status}</div>`;
+const options=(list,chosen)=>list.map(x=>`<option ${x===chosen?'selected':''}>${x}</option>`).join('');
 
 async function refreshUser(){
-  const {data:{session}} = await supabase.auth.getSession();
-  currentUser = session?.user || null;
-  currentProfile = null;
-
-  if(currentUser){
-    const {data,error} = await supabase
-      .from('profiles')
-      .select('id,full_name,email,role,created_at')
-      .eq('id',currentUser.id)
-      .maybeSingle();
-
-    if(!error) currentProfile = data;
-  }
+ const {data:{session}}=await supabase.auth.getSession();
+ user=session?.user||null;profile=null;
+ if(user){
+  const {data,error}=await supabase.from('profiles').select('id,full_name,email,role,created_at').eq('id',user.id).maybeSingle();
+  if(!error)profile=data;
+ }
 }
 
-const calculators = [
+const calculators=[
  ['ROI %','Money earned','Money spent',(a,b)=>(a-b)/b*100],
  ['ROAS','Sales from ads','Ad spend',(a,b)=>a/b],
  ['CTR %','Clicks','Views',(a,b)=>a/b*100],
@@ -151,451 +76,140 @@ const calculators = [
  ['Campaign budget','Customers wanted','Expected cost per customer',(a,b)=>a*b],
  ['Break-even sales','Fixed cost','Profit per unit',(a,b)=>Math.ceil(a/b)]
 ];
+const words=s=>s.toLowerCase().match(/[\p{L}\p{M}\p{N}']+/gu)||[];
+const web=s=>{const u=new URL(s);if(!/^https?:$/.test(u.protocol))throw 0;return u.href};
+const tools=[
+ ['Meta Title Generator',['Topic','Brand'],v=>{const t=`${v[0]} | ${v[1]}`;return `${t}\n(${t.length} characters; aim for about 60)`}],
+ ['Meta Description Generator',['Topic','Main benefit'],v=>`Looking for ${v[0]}? ${v[1]}. Learn more today.`],
+ ['URL Slug Generator',['Page title'],v=>v[0].toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{M}\p{N}]+/gu,'-').replace(/^-|-$/g,'')],
+ ['Keyword Density Checker',['Your text','Keyword'],v=>{const t=words(v[0]),k=words(v[1]);if(!t.length||!k.length)return 'Enter real words';const n=t.filter((_,i)=>k.every((w,j)=>t[i+j]===w)).length;return `${n} matches, ${(n*k.length/t.length*100).toFixed(2)}% of ${t.length} words`}],
+ ['Robots.txt Generator',['Sitemap address (https://…)'],v=>`User-agent: *\nAllow: /\nSitemap: ${web(v[0])}`],
+ ['XML Sitemap Generator',['Page addresses, separated by spaces'],v=>`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${v[0].split(/\s+/).map(u=>`<url><loc>${esc(web(u))}</loc></url>`).join('\n')}\n</urlset>`],
+ ['Hashtag Ideas',['Keywords, separated by commas'],v=>v[0].split(',').map(s=>words(s).join('')).filter(Boolean).map(s=>'#'+s).join(' ')],
+ ['Blog Title Ideas',['Topic'],v=>`A Beginner’s Guide to ${v[0]}\n5 Common Mistakes with ${v[0]}\nHow to Choose ${v[0]}`],
+ ['Call-to-Action Generator',['Product or service'],v=>`Order ${v[0]} today\nAsk us about ${v[0]}\nTry ${v[0]} now`],
+ ['Social Media Caption Writer',['Offer or news','Business name'],v=>`${v[0]} ✨\nVisit ${v[1]} or send us a message to know more.`]
+];
+const actions='<button type="button" data-act="copy">Copy</button> <button type="button" class="ghost" data-act="reset">Reset</button>';
 
-function sidebar(content){
- return `<div class="app">
- <aside class="side ${menuOpen?'':'hidden'}">
- <button class="ghost" id="menu">☰ Menu</button>
- <a href="#app">Dashboard</a>
- <a href="#studio">Content Studio</a>
- <a href="#calendar">Content Calendar</a>
- <a href="#calculators">Marketing Calculators</a>
- <a href="#profile">My Profile</a>
- <button class="ghost" id="logout">Log out</button>
- </aside>
- <section class="work">${content}</section>
- </div>`;
-}
+const links=[['app','Dashboard'],['tools','Marketing Tools'],['calculators','Calculators'],['utm','UTM Link Builder'],['calendar','Content Calendar'],['profile','My Profile']];
+const side=body=>`<div class="app"><aside class="side ${menuOpen?'':'closed'}"><button class="ghost" id="menu">☰ Menu</button>${links.map(l=>`<a href="#${l[0]}">${l[1]}</a>`).join('')}${profile?.role==='owner'?'<a href="#admin">Owner Admin</a>':''}<button class="ghost" id="logout">Log out</button></aside><section class="work">${body}</section></div>`;
 
-function requireLogin(){
- if(!currentUser){
-   location.hash = 'login';
-   return false;
- }
- return true;
-}
-
-const pages = {
-
-home:()=>`
-<h1>Plan your marketing<br>without the guesswork.</h1>
-<p class="mute">Your All-in-One Digital Marketing Platform for small businesses, freelancers and marketing professionals.</p>
-<div class="row">
-<a class="btn" href="#register">Create Free Account</a>
-<a class="btn ghost" href="#features">Explore Features</a>
-</div>
-<div class="grid">
-${box('Marketing Calculators','Calculate ROI, ROAS, CTR and campaign budgets.')}
-${box('Content Calendar','Organise your marketing posts.')}
-${box('UTM Link Builder','Create campaign tracking links.')}
-${box('Marketing Dashboard','Access your marketing tools in one place.')}
-</div>
-`,
-
-features:()=>`
-<h1>Platform Features</h1>
-<div class="grid">
-${box('Marketing Calculators','Calculate campaign performance.')}
-${box('UTM Link Builder','Create tracking links.')}
-${box('Content Calendar','Plan and manage marketing posts.')}
-${box('Customer Accounts','Secure registration and login.')}
-${box('Owner Admin','Restricted administrator access.')}
-${box('Content Studio','Additional content tools will be developed in future updates.')}
-</div>
-`,
-
-pricing:()=>{
- const prices={
- INR:['₹499','₹1,499','₹3,999','₹4,990','₹14,990','₹39,990'],
- USD:['$9','$29','$79','$90','$290','$790']
- }[currency];
-
- return `
- <h1>Pricing Plans</h1>
- <p class="note">These are proposed prices. Online payments are not connected yet.</p>
- <div class="row">
- <button id="currency">Currency: ${currency}</button>
- <button id="billing">Billing: ${yearly?'Yearly':'Monthly'}</button>
- </div>
- <div class="grid">
- ${['Starter','Business','Agency'].map((name,i)=>
- box(name,`<strong>${prices[i+(yearly?3:0)]}</strong> per ${yearly?'year':'month'}`)
- ).join('')}
- </div>`;
-},
-
-about:()=>`
-<h1>About GetMarketNexa</h1>
-<p>GetMarketNexa aims to provide simple digital marketing tools in one platform for businesses, freelancers and marketing professionals.</p>
-`,
-
-contact:()=>`
-<h1>Contact</h1>
-<p>Contact information will be published here before the public launch.</p>
-`,
-
-register:()=>`
-<h1>Create Your Account</h1>
-<p class="mute">Register to access GetMarketNexa.</p>
-<div class="box" style="max-width:450px">
-<form id="registerForm">
-<label>Full Name
-<input name="name" required autocomplete="name">
-</label>
-<label>Email Address
-<input name="email" type="email" required autocomplete="email">
-</label>
-<label>Password
-<input name="password" type="password" minlength="8" required autocomplete="new-password">
-</label>
-<button type="submit">Create Account</button>
-</form>
-${showMessage('')}
-<p>Already registered? <a href="#login">Log in</a></p>
-</div>
-`,
-
-login:()=>`
-<h1>Customer Login</h1>
-<div class="box" style="max-width:450px">
-<form id="loginForm">
-<label>Email Address
-<input name="email" type="email" required autocomplete="email">
-</label>
-<label>Password
-<input name="password" type="password" required autocomplete="current-password">
-</label>
-<button type="submit">Log in</button>
-</form>
-${showMessage('')}
-<p>New customer? <a href="#register">Create an account</a></p>
-</div>
-`,
-
-owner:()=>`
-<h1>Owner Admin Login</h1>
-<p class="note">Only an account with the owner role can access the Owner Admin area.</p>
-<div class="box" style="max-width:450px">
-<form id="ownerForm">
-<label>Owner Email
-<input name="email" type="email" required autocomplete="username">
-</label>
-<label>Password
-<input name="password" type="password" required autocomplete="current-password">
-</label>
-<button type="submit">Owner Login</button>
-</form>
-${showMessage('')}
-</div>
-`,
-
-app:()=>{
- if(!requireLogin()) return '';
- return sidebar(`
- <h1>Welcome, ${escapeHTML(currentProfile?.full_name || currentUser.email)}</h1>
- <p class="note">You are logged in to GetMarketNexa.</p>
- <div class="grid">
- ${box('Marketing Calculators','Calculate your campaign performance.')}
- ${box('Content Calendar',posts.length+' posts saved in this browser.')}
- ${box('Subscription','Payment plans are not connected yet.')}
- </div>
- `);
-},
-
-profile:()=>{
- if(!requireLogin()) return '';
- return sidebar(`
- <h1>My Profile</h1>
- <div class="box">
- <p><strong>Name:</strong> ${escapeHTML(currentProfile?.full_name || 'Not available')}</p>
- <p><strong>Email:</strong> ${escapeHTML(currentUser.email || '')}</p>
- <p><strong>Account type:</strong> Customer</p>
- </div>
- `);
-},
-
-studio:()=>{
- if(!requireLogin()) return '';
- return sidebar(`
- <h1>Content Studio</h1>
- <p>Additional content creation tools will be added in future updates.</p>
- `);
-},
-
-calendar:()=>{
- if(!requireLogin()) return '';
- const entry=posts.find(p=>p.id===editing)||{};
- return sidebar(`
- <h1>Content Calendar</h1>
- <p class="mute">Posts are currently saved in this browser only. They are not published automatically.</p>
- <form id="postForm" class="box">
- <label>Post Idea
- <input name="title" required value="${escapeHTML(entry.title||'')}">
- </label>
- <label>Date
- <input name="date" type="date" required value="${escapeHTML(entry.date||'')}">
- </label>
- <label>Platform
- <select name="platform">
- ${['Instagram','Facebook','WhatsApp','LinkedIn','YouTube','X'].map(x=>
- `<option ${x===entry.platform?'selected':''}>${x}</option>`
- ).join('')}
- </select>
- </label>
- <label>Status
- <select name="status">
- ${['Idea','Draft','Ready','Posted by me'].map(x=>
- `<option ${x===entry.status?'selected':''}>${x}</option>`
- ).join('')}
- </select>
- </label>
- <button type="submit">Save Post</button>
- </form>
- ${posts.map(p=>`
- <div class="box" style="margin-top:12px">
- <strong>${escapeHTML(p.date)}</strong>
- <p>${escapeHTML(p.title)}</p>
- <p>${escapeHTML(p.platform)} · ${escapeHTML(p.status)}</p>
- <button data-edit="${p.id}">Edit</button>
- <button class="ghost" data-delete="${p.id}">Delete</button>
- </div>`).join('')}
- `);
-},
-
-calculators:()=>{
- if(!requireLogin()) return '';
- return sidebar(`
- <h1>Marketing Calculators</h1>
- <div class="grid">
- ${calculators.map((c,i)=>`
- <div class="box calc" data-index="${i}">
- <h3>${c[0]}</h3>
- <label>${c[1]}<input type="number" min="0" step="any"></label>
- <label>${c[2]}<input type="number" min="0" step="any"></label>
- <output>Enter both numbers</output>
- </div>`).join('')}
- <div class="box" id="utm">
- <h3>UTM Link Builder</h3>
- <label>Website URL<input name="url" placeholder="https://example.com"></label>
- <label>Source<input name="utm_source" placeholder="instagram"></label>
- <label>Medium<input name="utm_medium" placeholder="social"></label>
- <label>Campaign<input name="utm_campaign" placeholder="summer_offer"></label>
- <output>Enter all details to create your link.</output>
- </div>
- </div>
- `);
-},
-
-privacy:()=>`
-<h1>Privacy Policy</h1>
-<p>This is a preliminary policy. A complete policy must be reviewed before public launch. Account information is handled through Supabase authentication and the profiles database.</p>
-`,
-
-terms:()=>`
-<h1>Terms of Service</h1>
-<p>Use the platform responsibly. Verify calculator results before making business or advertising decisions. Full terms must be published before commercial launch.</p>
-`,
-
-refunds:()=>`
-<h1>Refund Policy</h1>
-<p>No online payments are currently connected. Refund terms will be published before paid subscriptions are offered.</p>
-`
+const pages={
+home:()=>`<section class="hero"><h1>Everything You Need to Grow Your Marketing.</h1><p>Plan content, check your numbers and prepare marketing text in one simple place.</p><p class="row"><a class="btn" href="#register">Get Started Free</a><a class="btn ghost" href="#features">Explore Features</a></p></section>
+<div class="grid">${box('10 Template Tools','SEO, blog and social media helpers. Login required.')}${box('9 Calculators','ROI, ROAS, CTR, costs and budgets.')}${box('Content Calendar','Organise your posts.')}${box('UTM Link Builder','Create campaign tracking links.')}</div>
+<h2>How it works</h2><div class="grid">${box('1. Register','Create your account.')}${box('2. Log in','Open your workspace.')}${box('3. Get to work','Use the tools and plan your week.')}</div>`,
+features:()=>`<h1>Features</h1><div class="grid">${tools.map(t=>box(t[0],'Template-based tool. Login required.')).join('')}${box('Calculators, UTM and Calendar','Available after login.')}</div>`,
+pricing:()=>{const p=[['India','₹299','₹2,499'],['USA','$9.99','$69.99'],['Europe','€8.99','€64.99'],['UK','£7.99','£54.99']];return `<h1>Pricing</h1><p>Proposed prices. Online payments are not connected.</p><label>Region<select id="region">${p.map((x,i)=>`<option value="${i}" ${i===region?'selected':''}>${x[0]}</option>`).join('')}</select></label><div class="grid">${box('Monthly Pro',p[region][1]+' per month')}${box('Yearly VIP',p[region][2]+' per year')}</div>`},
+about:()=>`<h1>About</h1><p>GetMarketNexa provides simple marketing tools for businesses, freelancers and marketing professionals.</p>`,
+contact:()=>`<h1>Contact</h1><p>Contact details will be published before the public launch.</p>`,
+register:()=>`<h1>Create Your Account</h1>${form('registerForm',field('Full Name','name','text')+field('Email','email','email')+field('Password','password','password','minlength="8" autocomplete="new-password"'),'Create Account')}<p>Already registered? <a href="#login">Log in</a></p>`,
+login:()=>`<h1>Customer Login</h1>${form('loginForm',field('Email','email','email')+field('Password','password','password'),'Log in')}<p><a href="#register">Create an account</a></p>`,
+owner:()=>`<h1>Owner Admin Login</h1>${form('ownerForm',field('Owner Email','email','email')+field('Password','password','password'),'Owner Login')}`,
+app:()=>side(`<section class="hero"><h1>Welcome back, ${esc(profile?.full_name||user.email)}</h1><p>What would you like to work on?</p><p class="row"><a class="btn" href="#tools">Open tools</a><a class="btn ghost" href="#calendar">Plan a post</a></p></section><div class="grid">${box('Content Posts',posts.length+' saved in this browser')}${box('Template Tools',tools.length+' available')}${box('Account','Signed in')}${box('Subscription','Payments are not connected yet')}</div>`),
+tools:()=>side(`<h1>Marketing Tools</h1><p class="mute">Template-based, not AI. Check results before using them.</p><div class="grid">${tools.map(([n,f],i)=>`<form class="box tool" data-i="${i}"><h3>${n}</h3>${f.map(l=>`<label>${l}<input></label>`).join('')}<textarea rows="5" readonly aria-label="Result"></textarea><button>Generate</button> ${actions}</form>`).join('')}</div>`),
+calculators:()=>side(`<h1>Marketing Calculators</h1><div class="grid">${calculators.map((c,i)=>`<form class="box calc" data-i="${i}"><h3>${c[0]}</h3><label>${c[1]}<input type="number" min="0" step="any"></label><label>${c[2]}<input type="number" min="0" step="any"></label><output>Enter both numbers</output>${actions}</form>`).join('')}</div>`),
+utm:()=>side(`<h1>UTM Link Builder</h1><form class="box" id="utm">${['url|Website address (https://…)','utm_source|Source','utm_medium|Medium','utm_campaign|Campaign'].map(s=>{const [n,l]=s.split('|');return `<label>${l}<input name="${n}"></label>`}).join('')}<output>Enter all details</output>${actions}</form>`),
+calendar:()=>{const e=posts.find(p=>p.id===editing)||{};return side(`<h1>Content Calendar</h1><p class="mute">Saved in this browser only, and shared by anyone using it. Nothing is published automatically.</p><form id="postForm" class="box">${field('Post idea','title','text',`value="${esc(e.title)}"`)}${field('Date','date','date',`value="${esc(e.date)}"`)}<label>Platform<select name="platform">${options(['Instagram','Facebook','WhatsApp','LinkedIn','YouTube','X'],e.platform)}</select></label><label>Status<select name="status">${options(['Idea','Draft','Ready','Posted by me'],e.status)}</select></label><button>${e.id?'Update Post':'Save Post'}</button></form>${[...posts].sort((a,b)=>String(a.date).localeCompare(b.date)).map(p=>`<div class="box"><strong>${esc(p.date)}</strong><p>${esc(p.title)}</p><p>${esc(p.platform)} · ${esc(p.status)}</p><button data-edit="${esc(p.id)}">Edit</button> <button class="ghost" data-delete="${esc(p.id)}">Delete</button></div>`).join('')||'<p>No posts yet.</p>'}`)},
+profile:()=>side(`<h1>My Profile</h1><div class="box"><p>Name: ${esc(profile?.full_name||'Not available')}</p><p>Email: ${esc(user.email)}</p><p>Account type: ${profile?.role==='owner'?'Owner':'Customer'}</p></div>`),
+admin:()=>side(profile?.role==='owner'?`<h1>Owner Admin</h1><div class="box" style="overflow-x:auto"><table><thead><tr><th>Name</th><th>Email</th><th>Joined</th></tr></thead><tbody id="customers"></tbody></table>${status}</div>`:'<h1>Access denied</h1>'),
+privacy:()=>`<h1>Privacy Policy</h1><p>Preliminary draft. Account information is handled through Supabase authentication and the profiles database.</p>`,
+terms:()=>`<h1>Terms of Service</h1><p>Preliminary draft. Use the platform responsibly and verify results before making business decisions.</p>`,
+refunds:()=>`<h1>Refund Policy</h1><p>No online payments are connected. Refund terms will be published before paid plans open.</p>`
 };
+const private_=['app','tools','calculators','utm','calendar','profile','admin'];
 
 async function show(){
  await refreshUser();
-
  const route=location.hash.slice(1)||'home';
- const page=pages[route]||pages.home;
-
- $('#main').innerHTML=page();
-
- window.scrollTo(0,0);
+ if(private_.includes(route)&&!user){location.hash='login';return}
+ $('#main').innerHTML=(Object.hasOwn(pages,route)?pages[route]:pages.home)();
+ scrollTo(0,0);
+ if(route==='admin'&&profile?.role==='owner'){
+  const {data,error}=await supabase.from('profiles').select('full_name,email,created_at').order('created_at',{ascending:false});
+  if(error){say(error.message);return}
+  const body=$('#customers');
+  if(body)body.innerHTML=data.map(c=>`<tr><td>${esc(c.full_name)}</td><td>${esc(c.email)}</td><td>${esc(new Date(c.created_at).toLocaleDateString())}</td></tr>`).join('');
+ }
 }
 
-window.addEventListener('hashchange',show);
-
-$('#main').addEventListener('submit',async ev=>{
+const main=$('#main');
+main.addEventListener('submit',async ev=>{
  ev.preventDefault();
-
- const form=ev.target;
- const values=Object.fromEntries(new FormData(form));
-
- if(form.id==='registerForm'){
-   const {data,error}=await supabase.auth.signUp({
-     email:values.email.trim(),
-     password:values.password,
-     options:{
-       data:{full_name:values.name.trim()}
-     }
-   });
-
-   if(error){
-     message(error.message);
-     return;
-   }
-
-   if(data.session){
-     await show();
-     location.hash='app';
-   }else{
-     message('Registration submitted. Please check your email for the confirmation link if email confirmation is enabled.');
-   }
+ const f=ev.target;
+ if(f.matches('.tool')){
+  const v=[...f.querySelectorAll('input')].map(i=>i.value.trim()),out=f.querySelector('textarea');
+  if(!v.every(Boolean)){out.value='Please fill in every box.';return}
+  try{out.value=tools[f.dataset.i][2](v)||'Enter letters or numbers.'}catch{out.value='Enter full addresses starting with https://'}
+  return;
  }
-
- if(form.id==='loginForm'||form.id==='ownerForm'){
-   const {data,error}=await supabase.auth.signInWithPassword({
-     email:values.email.trim(),
-     password:values.password
-   });
-
-   if(error){
-     message(error.message);
-     return;
-   }
-
+ const v=Object.fromEntries(new FormData(f));
+ if(f.id==='postForm'){
+  const post={id:editing||Date.now(),title:v.title.trim(),date:v.date,platform:v.platform,status:v.status};
+  const next=[...posts.filter(p=>p.id!==post.id),post];
+  if(write('gmnPosts',JSON.stringify(next))){posts=next;editing=null;await show()}
+  return;
+ }
+ if(!['registerForm','loginForm','ownerForm'].includes(f.id)||busy)return;
+ busy=true;say('Please wait…');
+ try{
+  if(f.id==='registerForm'){
+   const {data,error}=await supabase.auth.signUp({email:v.email.trim(),password:v.password,options:{data:{full_name:v.name.trim()}}});
+   if(error)say(error.message);
+   else if(data.session)location.hash='app';
+   else say('Registration submitted. Check your email for a confirmation link if confirmation is enabled.');
+  }else{
+   const {error}=await supabase.auth.signInWithPassword({email:v.email.trim(),password:v.password});
+   if(error){say(error.message);return}
    await refreshUser();
+   if(f.id==='ownerForm'&&profile?.role!=='owner'){
+    await supabase.auth.signOut();await refreshUser();
+    say('Access denied. This account does not have the Owner role.');
+   }else location.hash=f.id==='ownerForm'?'admin':'app';
+  }
+ }catch{say('Could not connect. Please try again.')}
+ finally{busy=false}
+});
 
-   if(form.id==='ownerForm'){
-     if(currentProfile?.role!=='owner'){
-       await supabase.auth.signOut();
-       await refreshUser();
-       message('Access denied. This account does not have the Owner role.');
-       return;
-     }
-     location.hash='admin';
-     return;
-   }
-
-   location.hash='app';
-   await show();
- }
-
- if(form.id==='postForm'){
-   const post={
-     id:editing||Date.now(),
-     title:values.title,
-     date:values.date,
-     platform:values.platform,
-     status:values.status
-   };
-
-   posts=posts.filter(p=>p.id!==post.id);
-   posts.push(post);
-   savePosts();
-   editing=null;
-   await show();
+main.addEventListener('click',async ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.id==='logout'){await supabase.auth.signOut();editing=null;location.hash='home'}
+ else if(b.id==='menu'){menuOpen=!menuOpen;b.parentElement.classList.toggle('closed')}
+ else if(b.dataset.edit){editing=Number(b.dataset.edit);await show()}
+ else if(b.dataset.delete){
+  if(!confirm('Delete this post?'))return;
+  const next=posts.filter(p=>p.id!==Number(b.dataset.delete));
+  if(write('gmnPosts',JSON.stringify(next))){posts=next;editing=null;await show()}
+ }else if(b.dataset.act){
+  const f=b.closest('form'),out=f.querySelector('textarea,output');
+  if(b.dataset.act==='reset'){f.reset();if(out.tagName==='TEXTAREA')out.value='';else out.textContent=f.id==='utm'?'Enter all details':'Enter both numbers';return}
+  const text=out.value||out.textContent;if(!text)return;
+  try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch{b.textContent='Copy failed'}
+  setTimeout(()=>b.textContent='Copy',1500);
  }
 });
 
-$('#main').addEventListener('click',async ev=>{
- const button=ev.target.closest('button');
- if(!button) return;
-
- if(button.id==='logout'){
-   await supabase.auth.signOut();
-   currentUser=null;
-   currentProfile=null;
-   location.hash='home';
-   await show();
+main.addEventListener('input',ev=>{
+ const f=ev.target.closest('.calc,#utm');if(!f)return;
+ const v=[...f.querySelectorAll('input')].map(i=>i.value.trim()),out=f.querySelector('output');
+ if(f.id==='utm'){
+  if(!v.every(Boolean)){out.textContent='Enter all details';return}
+  try{const u=new URL(web(v[0]));['utm_source','utm_medium','utm_campaign'].forEach((k,i)=>u.searchParams.set(k,v[i+1]));out.textContent=u.href}
+  catch{out.textContent='Enter a full address starting with https://'}
+  return;
  }
-
- if(button.id==='menu'){
-   menuOpen=!menuOpen;
-   await show();
- }
-
- if(button.id==='currency'){
-   currency=currency==='INR'?'USD':'INR';
-   await show();
- }
-
- if(button.id==='billing'){
-   yearly=!yearly;
-   await show();
- }
-
- if(button.dataset.edit){
-   editing=Number(button.dataset.edit);
-   await show();
- }
-
- if(button.dataset.delete){
-   posts=posts.filter(p=>p.id!==Number(button.dataset.delete));
-   savePosts();
-   await show();
- }
+ const i=Number(f.dataset.i),[a,b]=v.map(Number);
+ if(v.includes(''))out.textContent='Enter both numbers';
+ else if(a<0||b<0)out.textContent='Use numbers of zero or more';
+ else if(b===0&&i!==7)out.textContent='The second number must be above zero';
+ else{const r=calculators[i][3](a,b);out.textContent=Number.isFinite(r)?r.toLocaleString(undefined,{maximumFractionDigits:2}):'Unable to calculate'}
 });
 
-$('#main').addEventListener('input',ev=>{
- const calc=ev.target.closest('.calc');
-
- if(calc){
-   const fields=[...calc.querySelectorAll('input')];
-   const values=fields.map(f=>f.value);
-
-   const output=calc.querySelector('output');
-
-   if(values.some(v=>v==='')){
-     output.textContent='Enter both numbers';
-     return;
-   }
-
-   const a=Number(values[0]);
-   const b=Number(values[1]);
-
-   if(a<0||b<0){
-     output.textContent='Use numbers of zero or more';
-     return;
-   }
-
-   if(b===0 && ![calculators[7]].includes(calculators[Number(calc.dataset.index)])){
-     output.textContent='The second number must be above zero';
-     return;
-   }
-
-   const result=calculators[Number(calc.dataset.index)][3](a,b);
-   output.textContent=Number.isFinite(result)
-     ?result.toLocaleString(undefined,{maximumFractionDigits:2})
-     :'Unable to calculate';
- }
-
- const utm=ev.target.closest('#utm');
-
- if(utm){
-   const fields=[...utm.querySelectorAll('input')];
-   const output=utm.querySelector('output');
-
-   if(fields.some(f=>!f.value.trim())){
-     output.textContent='Enter all details to create your link.';
-     return;
-   }
-
-   try{
-     const url=new URL(fields[0].value.trim());
-
-     if(!['https:','http:'].includes(url.protocol)) throw new Error();
-
-     fields.slice(1).forEach(f=>{
-       url.searchParams.set(f.name,f.value.trim());
-     });
-
-     output.textContent=url.href;
-   }catch{
-     output.textContent='Please enter a valid website URL beginning with https://';
-   }
- }
-});
-
-$('#theme').addEventListener('click',()=>{
- const root=document.documentElement;
- root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
-});
-
-const {data:{subscription}}=supabase.auth.onAuthStateChange(()=>{
- setTimeout(()=>show(),0);
-});
-
+main.addEventListener('change',ev=>{if(ev.target.id==='region'){region=Number(ev.target.value);show()}});
+document.documentElement.dataset.theme=read('gmnTheme','light');
+$('#theme').addEventListener('click',()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';write('gmnTheme',r.dataset.theme)});
+window.addEventListener('hashchange',show);
+supabase.auth.onAuthStateChange((event,session)=>{if(!busy&&event!=='INITIAL_SESSION'&&session?.user?.id!==user?.id)setTimeout(show,0)});
 await show();
 </script>
 </body>
