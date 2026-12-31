@@ -48,7 +48,7 @@ function input(spec,i){
  const el=type==='area'?`<textarea rows="4" ${a}></textarea>`:type&&type!=='number'?`<select ${a}>${opts(type)}</select>`:`<input ${a} ${type?'type="number" min="0" step="any"':''}>`;
  return `<label>${label}${el}</label>`;
 }
-const rows=i=>load(lists[i][2]).sort((a,b)=>String(a.date).localeCompare(b.date)).map(r=>`<div class="box">${lists[i][3].map(f=>esc(r[f[0]])).join(' · ')}<br><button type="button" data-edit="${esc(r.id)}">Edit</button> <button type="button" class="ghost" data-del="${esc(r.id)}">Delete</button></div>`).join('')||'<p class="mute">Nothing saved yet.</p>';
+const rows=i=>load(lists[i][2]).sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(r=>`<div class="box">${lists[i][3].map(f=>esc(r[f[0]])).join(' · ')}<br><button type="button" data-edit="${esc(r.id)}">Edit</button> <button type="button" class="ghost" data-del="${esc(r.id)}">Delete</button></div>`).join('')||'<p class="mute">Nothing saved yet.</p>';
 const card=(cat,name,help,body)=>`<div class="box"><p class="mute">${cat}</p><h3>${name}</h3><p>${help}</p>${body}</div>`;
 const poster=`<form data-poster><label>Headline<input name="h" maxlength="24" required></label><label>Small text<input name="s" maxlength="40" required></label><button>Make poster</button> <button type="reset" class="ghost">Reset</button></form><canvas width="600" height="600" hidden></canvas><p><a class="btn" download="poster.png" hidden>Download image</a></p>`;
 
