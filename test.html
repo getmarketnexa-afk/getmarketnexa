@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GetMarketNexa - System Test</title>
   <style>
     body {
@@ -40,36 +40,31 @@
       cursor: pointer;
       font-size: 15px;
     }
-    small { color: #657087; }
   </style>
 </head>
 <body>
-<main>
+<main id="main">
   <h1>GetMarketNexa System Test</h1>
-  <p>This page checks whether the main application files can load.</p>
+  <p>This page checks whether application files load.</p>
 
   <div id="html" class="test pass">
     PASS — HTML testing page loaded.
   </div>
-
   <div id="tools" class="test pending">
     CHECKING — tools.js
   </div>
-
   <div id="app" class="test pending">
     CHECKING — app.js
   </div>
-
-  <div id="supabase" class="test pending">
+  <div class="test pending">
     NOT TESTED — Supabase login and database.
   </div>
-
-  <div id="payments" class="test pending">
+  <div class="test pending">
     NOT TESTED — Payment verification.
   </div>
 
-  <p><button onclick="location.reload()">Run Test Again</button></p>
-  <small>File loading does not prove that login, database access, or payments work.</small>
+  <button onclick="location.reload()">Run Test Again</button>
+  <p><small>File loading does not prove login, database, or payment functionality.</small></p>
 </main>
 
 <script type="module">
@@ -84,7 +79,7 @@
     show(
       "tools",
       "PASS — tools.js loaded. Categories: " +
-        (Array.isArray(tools.categories) ? tools.categories.length : "Not detected"),
+      (Array.isArray(tools.categories) ? tools.categories.length : "Not detected"),
       "pass"
     );
   } catch (error) {
