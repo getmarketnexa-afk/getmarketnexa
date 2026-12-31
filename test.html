@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GetMarketNexa - System Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      color: #172033;
+      margin: 0;
+      padding: 24px;
+    }
+    main {
+      max-width: 760px;
+      margin: 30px auto;
+      background: white;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px #00000012;
+    }
+    h1 { color: #2449c5; }
+    .test {
+      padding: 14px;
+      margin: 10px 0;
+      border: 1px solid #e1e5ef;
+      border-radius: 9px;
+    }
+    .pass { color: #16834a; }
+    .fail { color: #c62828; }
+    .pending { color: #946200; }
+    button {
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: #2449c5;
+      color: white;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    small { color: #657087; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>GetMarketNexa System Test</h1>
+  <p>This page checks whether the main application files can load.</p>
+
+  <div id="html" class="test pass">
+    PASS — HTML testing page loaded.
+  </div>
+
+  <div id="tools" class="test pending">
+    CHECKING — tools.js
+  </div>
+
+  <div id="app" class="test pending">
+    CHECKING — app.js
+  </div>
+
+  <div id="supabase" class="test pending">
+    NOT TESTED — Supabase login and database.
+  </div>
+
+  <div id="payments" class="test pending">
+    NOT TESTED — Payment verification.
+  </div>
+
+  <p><button onclick="location.reload()">Run Test Again</button></p>
+  <small>File loading does not prove that login, database access, or payments work.</small>
+</main>
+
+<script type="module">
+  const show = (id, message, status) => {
+    const el = document.getElementById(id);
+    el.textContent = message;
+    el.className = "test " + status;
+  };
+
+  try {
+    const tools = await import("./tools.js");
+    show(
+      "tools",
+      "PASS — tools.js loaded. Categories: " +
+        (Array.isArray(tools.categories) ? tools.categories.length : "Not detected"),
+      "pass"
+    );
+  } catch (error) {
+    show("tools", "FAIL — tools.js: " + error.message, "fail");
+  }
+
+  try {
+    await import("./app.js");
+    show("app", "PASS — app.js loaded without an import error.", "pass");
+  } catch (error) {
+    show("app", "FAIL — app.js: " + error.message, "fail");
+  }
+</script>
+</body>
+</html>
