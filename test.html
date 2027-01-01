@@ -1,97 +1,60 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GetMarketNexa - System Test</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f6fb;
-      color: #172033;
-      margin: 0;
-      padding: 24px;
-    }
-    main {
-      max-width: 760px;
-      margin: 30px auto;
-      background: white;
-      padding: 24px;
-      border-radius: 14px;
-      box-shadow: 0 4px 20px #00000012;
-    }
-    h1 { color: #2449c5; }
-    .test {
-      padding: 14px;
-      margin: 10px 0;
-      border: 1px solid #e1e5ef;
-      border-radius: 9px;
-    }
-    .pass { color: #16834a; }
-    .fail { color: #c62828; }
-    .pending { color: #946200; }
-    button {
-      padding: 12px 18px;
-      border: 0;
-      border-radius: 8px;
-      background: #2449c5;
-      color: white;
-      cursor: pointer;
-      font-size: 15px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>GetMarketNexa - Application Test</title>
+    <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
+
+<header>
+    <a class="logo" href="#home">GetMarketNexa</a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#login" data-guest>Login</a>
+        <a href="#register" data-guest>Register</a>
+        <a href="#app" data-user hidden>Dashboard</a>
+        <button type="button" id="theme">Light / Dark</button>
+    </nav>
+</header>
+
 <main id="main">
-  <h1>GetMarketNexa System Test</h1>
-  <p>This page checks whether application files load.</p>
-
-  <div id="html" class="test pass">
-    PASS — HTML testing page loaded.
-  </div>
-  <div id="tools" class="test pending">
-    CHECKING — tools.js
-  </div>
-  <div id="app" class="test pending">
-    CHECKING — app.js
-  </div>
-  <div class="test pending">
-    NOT TESTED — Supabase login and database.
-  </div>
-  <div class="test pending">
-    NOT TESTED — Payment verification.
-  </div>
-
-  <button onclick="location.reload()">Run Test Again</button>
-  <p><small>File loading does not prove login, database, or payment functionality.</small></p>
+    <p id="loading">Loading GetMarketNexa...</p>
 </main>
 
-<script type="module">
-  const show = (id, message, status) => {
-    const el = document.getElementById(id);
-    el.textContent = message;
-    el.className = "test " + status;
-  };
+<footer>
+    <p><strong>GetMarketNexa</strong></p>
+    <p>Everything You Need to Grow Your Marketing.</p>
 
-  try {
-    const tools = await import("./tools.js");
-    show(
-      "tools",
-      "PASS — tools.js loaded. Categories: " +
-      (Array.isArray(tools.categories) ? tools.categories.length : "Not detected"),
-      "pass"
-    );
-  } catch (error) {
-    show("tools", "FAIL — tools.js: " + error.message, "fail");
-  }
+    <nav>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms and Conditions</a>
+        <a href="#refunds">Refund Policy</a>
+    </nav>
+</footer>
 
-  try {
-    await import("./app.js");
-    show("app", "PASS — app.js loaded without an import error.", "pass");
-  } catch (error) {
-    show("app", "FAIL — app.js: " + error.message, "fail");
-  }
+<script type="module" src="./app.js"></script>
+
+<script>
+    setTimeout(function () {
+        const loading = document.getElementById("loading");
+
+        if (loading) {
+            loading.textContent =
+                "Application did not load. Please check app.js and its dependencies.";
+        }
+    }, 10000);
 </script>
+
 </body>
 </html>
+```
