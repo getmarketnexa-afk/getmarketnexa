@@ -1,12 +1,21 @@
+
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { categories, renderTools, initTools } from './tools.js';
 
-const supabase=createClient('https://pxzvmmvmhfwwlhbgopzr.supabase.co','sb_publishable_iJrSmzvoQdOerwjeaROHXA_WCApU2_F');
+const supabase=createClient(
+  'https://pxzvmmvmhfwwlhbgopzr.supabase.co',
+  'sb_publishable_iJrSmzvoQdOerwjeaROHXA_WCApU2_F'
+);
+
 const $=s=>document.querySelector(s);
 const main=$('#main');
+
 let user=null,profile=null,busy=false,menuOpen=true,region=0,customers=[];
 
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+})[c]);
+
 const box=(t,d)=>`<div class="box"><h3>${t}</h3><p class="mute">${d}</p></div>`;
 const status='<p id="message" role="status"></p>';
 const say=t=>{const e=$('#message');if(e)e.textContent=t};
@@ -14,108 +23,435 @@ const field=(label,name,type,extra='')=>`<label>${label}<input name="${name}" ty
 const form=(id,fields,button)=>`<div class="box" style="max-width:450px"><form id="${id}">${fields}<button>${button}</button></form>${status}</div>`;
 const isOwner=()=>profile?.role==='owner';
 
-const soon=['Post ideas, content planner, platform formatter','Blog outline, product descriptions, content ideas','SEO checklist, keyword research worksheet','Ad headlines, campaign planning worksheet','Lead search','Subject lines, campaign planning','Banners, more templates','Downloadable reports','','Marketing plan, recommendations','More languages and templates','Blog to social posts, summaries','Research notes and tracking','Website and social checklists, recommendations','Project tracking, client logins','Spending tracker, monthly summary','Campaign calendar, reminders'];
-const cards=()=>`<div class="grid">${categories.map((c,i)=>`<a class="box" href="#cat-${i}"><h3>${c}</h3><p class="mute">Open tools</p></a>`).join('')}</div>`;
-const links=[['app','Dashboard'],['tools','All Smart Tools'],['app','17 Categories'],['projects','My Projects'],['saved','Saved Work'],['subscription','My Subscription'],['account','My Account'],['help','Help and Support']];
-const side=body=>`<div class="app"><aside class="side ${menuOpen?'':'closed'}"><button class="ghost" id="menu">☰ Menu</button>${links.map(l=>`<a href="#${l[0]}">${l[1]}</a>`).join('')}${isOwner()?'<a href="#admin">Owner Admin</a>':''}<button class="ghost" id="logout">Log out</button></aside><section class="work">${body}</section></div>`;
+const soon=[
+  'Post ideas, content planner, platform formatter',
+  'Blog outline, product descriptions, content ideas',
+  'SEO checklist, keyword research worksheet',
+  'Ad headlines, campaign planning worksheet',
+  'Lead search',
+  'Subject lines, campaign planning',
+  'Banners, more templates',
+  'Downloadable reports',
+  '',
+  'Marketing plan, recommendations',
+  'More languages and templates',
+  'Blog to social posts, summaries',
+  'Research notes and tracking',
+  'Website and social checklists, recommendations',
+  'Project tracking, client logins',
+  'Spending tracker, monthly summary',
+  'Campaign calendar, reminders'
+];
+
+const cards=()=>`<div class="grid">${categories.map((c,i)=>
+  `<a class="box" href="#cat-${i}"><h3>${c}</h3><p class="mute">Open tools</p></a>`
+).join('')}</div>`;
+
+const links=[
+  ['app','Dashboard'],
+  ['tools','All Smart Tools'],
+  ['app','17 Categories'],
+  ['projects','My Projects'],
+  ['saved','Saved Work'],
+  ['subscription','My Subscription'],
+  ['account','My Account'],
+  ['help','Help and Support']
+];
+
+const side=body=>`
+  <div class="app">
+    <aside class="side ${menuOpen?'':'closed'}">
+      <button class="ghost" id="menu">☰ Menu</button>
+      ${links.map(l=>`<a href="#${l[0]}">${l[1]}</a>`).join('')}
+      ${isOwner()?'<a href="#admin">Owner Admin</a>':''}
+      <button class="ghost" id="logout">Log out</button>
+    </aside>
+    <section class="work">${body}</section>
+  </div>
+`;
+
+const adminCategories=()=>`
+  <h2>All 17 Categories and Tools</h2>
+  <p class="mute">Owner access: explore the existing tools in every category.</p>
+  <nav class="box">
+    ${categories.map((c,i)=>
+      `<p><a href="#admin-cat-${i}">${i+1}. ${c}</a></p>`
+    ).join('')}
+  </nav>
+  ${categories.map((c,i)=>`
+    <section class="box" id="admin-cat-${i}">
+      <h2>${i+1}. ${c}</h2>
+      ${renderTools(c)}
+      ${soon[i]?`<p class="mute">Additional features planned: ${soon[i]}.</p>`:''}
+      <p><a href="#admin">↑ Back to Owner Admin</a></p>
+    </section>
+  `).join('')}
+`;
 
 const pages={
-home:()=>`<section class="hero"><h1>Everything You Need to Grow Your Marketing.</h1><p>All-in-One Digital Marketing Platform for freelancers, small businesses and agencies.</p><p class="row"><a class="btn" href="${user?'#app':'#register'}">${user?'Open Dashboard':'Get Started Free'}</a><a class="btn ghost" href="#features">Explore Features</a></p></section><div class="grid">${box('17 Categories','Marketing tools organised by task.')}${box('Calculators','Check your campaign numbers.')}${box('Planning','Calendar, leads and client tasks.')}</div>`,
-features:()=>`<h1>Features</h1><p>Tools use templates and calculations, not AI.</p><div class="grid">${categories.map(c=>box(c,'Available after login.')).join('')}</div>`,
-pricing:()=>{const p=[['India (INR)','₹499','₹4,990','₹1,499','₹14,990','₹3,999','₹39,990'],['International (USD)','$9','$90','$29','$290','$79','$790']];return `<h1>Pricing</h1><p>Proposed prices. Online payments are not connected.</p><label>Currency<select id="region">${p.map((x,i)=>`<option value="${i}" ${i===region?'selected':''}>${x[0]}</option>`).join('')}</select></label><div class="grid">${['Starter','Business','Agency'].map((n,i)=>box(n,`${p[region][1+i*2]} per month or ${p[region][2+i*2]} per year`)).join('')}</div>`},
-about:()=>`<h1>About</h1><p>GetMarketNexa provides simple marketing tools for businesses, freelancers and agencies.</p>`,
-contact:()=>`<h1>Contact</h1><p>Contact details will be published before the public launch.</p>`,
-register:()=>`<h1>Create Your Account</h1>${form('registerForm',field('Full Name','name','text')+field('Email','email','email')+field('Password','password','password','minlength="8" autocomplete="new-password"'),'Create Account')}<p><a href="#login">Already registered? Log in</a></p>`,
-login:()=>`<h1>Customer Login</h1>${form('loginForm',field('Email','email','email')+field('Password','password','password'),'Log in')}<p><a href="#register">Create an account</a></p>`,
-owner:()=>`<h1>Owner Admin Login</h1>${form('ownerForm',field('Owner Email','email','email')+field('Password','password','password'),'Owner Login')}`,
-privacy:()=>`<h1>Privacy Policy</h1><p>Preliminary draft. Account information is handled through Supabase. Calendar, lead and client entries are stored only in your browser.</p>`,
-terms:()=>`<h1>Terms and Conditions</h1><p>Preliminary draft. Use the platform responsibly and verify results before making business decisions.</p>`,
-refunds:()=>`<h1>Refund Policy</h1><p>No online payments are connected. Refund terms will be published before paid plans open.</p>`,
-app:()=>side(`<section class="hero"><h1>Welcome, ${esc(profile?.full_name||user.email)}</h1><p>Choose a category to start.</p></section>${cards()}`),
-tools:()=>side(`<h1>All Smart Tools</h1><label>Search<input id="search" type="search"></label><label>Category<select id="filter"><option value="">All categories</option>${categories.map(c=>`<option>${c}</option>`).join('')}</select></label><div id="results">${renderTools()}</div>`),
-projects:()=>side(`<h1>My Projects</h1>${box('Coming Soon','Projects need database storage, which is not built yet.')}`),
-saved:()=>side(`<h1>Saved Work</h1><p class="mute">Lists saved in this browser only.</p>${[4,14,16].map(i=>renderTools(categories[i])).join('')}`),
-subscription:()=>side(`<h1>My Subscription</h1>${box(isOwner()?'Owner access':'No paid plan',isOwner()?'All available tools, free.':'Payments are not connected yet.')}`),
-account:()=>side(`<h1>My Account</h1><p>Email: ${esc(user.email)}</p>${form('profileForm',field('Full Name','name','text',`value="${esc(profile?.full_name)}"`),'Save Name')}`),
-help:()=>side(`<h1>Help and Support</h1><p>Open a category, fill in the boxes and press Generate. A support contact will be added before public launch.</p>`),
-admin:()=>side(isOwner()?`<h1>Owner Admin</h1><label>Search customers<input id="custSearch" type="search"></label><div class="box scroll"><table><thead><tr><th>Name</th><th>Email</th><th>Joined</th></tr></thead><tbody id="customers"></tbody></table>${status}</div>`:'<h1>Access denied</h1>')
+  home:()=>`
+    <section class="hero">
+      <h1>Everything You Need to Grow Your Marketing.</h1>
+      <p>All-in-One Digital Marketing Platform for freelancers, small businesses and agencies.</p>
+      <p class="row">
+        <a class="btn" href="${user?'#app':'#register'}">${user?'Open Dashboard':'Get Started Free'}</a>
+        <a class="btn ghost" href="#features">Explore Features</a>
+      </p>
+    </section>
+    <div class="grid">
+      ${box('17 Categories','Marketing tools organised by task.')}
+      ${box('Calculators','Check your campaign numbers.')}
+      ${box('Planning','Calendar, leads and client tasks.')}
+    </div>
+  `,
+
+  features:()=>`
+    <h1>Features</h1>
+    <p>Tools use templates and calculations, not AI.</p>
+    <div class="grid">${categories.map(c=>box(c,'Available after login.')).join('')}</div>
+  `,
+
+  pricing:()=>{
+    const p=[
+      ['India (INR)','₹499','₹4,990','₹1,499','₹14,990','₹3,999','₹39,990'],
+      ['International (USD)','$9','$90','$29','$290','$79','$790']
+    ];
+    return `
+      <h1>Pricing</h1>
+      <p>Proposed prices. Online payments are not connected.</p>
+      <label>Currency
+        <select id="region">
+          ${p.map((x,i)=>`<option value="${i}" ${i===region?'selected':''}>${x[0]}</option>`).join('')}
+        </select>
+      </label>
+      <div class="grid">
+        ${['Starter','Business','Agency'].map((n,i)=>
+          box(n,`${p[region][1+i*2]} per month or ${p[region][2+i*2]} per year`)
+        ).join('')}
+      </div>
+    `;
+  },
+
+  about:()=>`<h1>About</h1><p>GetMarketNexa provides simple marketing tools for businesses, freelancers and agencies.</p>`,
+
+  contact:()=>`<h1>Contact</h1><p>Contact details will be published before the public launch.</p>`,
+
+  register:()=>`
+    <h1>Create Your Account</h1>
+    ${form('registerForm',
+      field('Full Name','name','text')+
+      field('Email','email','email')+
+      field('Password','password','password','minlength="8" autocomplete="new-password"'),
+      'Create Account'
+    )}
+    <p><a href="#login">Already registered? Log in</a></p>
+  `,
+
+  login:()=>`
+    <h1>Customer Login</h1>
+    ${form('loginForm',
+      field('Email','email','email')+
+      field('Password','password','password'),
+      'Log in'
+    )}
+    <p><a href="#register">Create an account</a></p>
+  `,
+
+  owner:()=>`
+    <h1>Owner Admin Login</h1>
+    ${form('ownerForm',
+      field('Owner Email','email','email')+
+      field('Password','password','password'),
+      'Owner Login'
+    )}
+  `,
+
+  privacy:()=>`<h1>Privacy Policy</h1><p>Preliminary draft. Account information is handled through Supabase. Calendar, lead and client entries are stored only in your browser.</p>`,
+
+  terms:()=>`<h1>Terms and Conditions</h1><p>Preliminary draft. Use the platform responsibly and verify results before making business decisions.</p>`,
+
+  refunds:()=>`<h1>Refund Policy</h1><p>No online payments are connected. Refund terms will be published before paid plans open.</p>`,
+
+  app:()=>side(`
+    <section class="hero">
+      <h1>Welcome, ${esc(profile?.full_name||user.email)}</h1>
+      <p>Choose a category to start.</p>
+    </section>
+    ${cards()}
+  `),
+
+  tools:()=>side(`
+    <h1>All Smart Tools</h1>
+    <label>Search<input id="search" type="search"></label>
+    <label>Category
+      <select id="filter">
+        <option value="">All categories</option>
+        ${categories.map(c=>`<option>${c}</option>`).join('')}
+      </select>
+    </label>
+    <div id="results">${renderTools()}</div>
+  `),
+
+  projects:()=>side(`
+    <h1>My Projects</h1>
+    ${box('Coming Soon','Projects need database storage, which is not built yet.')}
+  `),
+
+  saved:()=>side(`
+    <h1>Saved Work</h1>
+    <p class="mute">Lists saved in this browser only.</p>
+    ${[4,14,16].map(i=>renderTools(categories[i])).join('')}
+  `),
+
+  subscription:()=>side(`
+    <h1>My Subscription</h1>
+    ${box(isOwner()?'Owner access':'No paid plan',
+      isOwner()?'All currently available tools are free for the owner.':'Payments are not connected yet.')}
+  `),
+
+  account:()=>side(`
+    <h1>My Account</h1>
+    <p>Email: ${esc(user.email)}</p>
+    ${form('profileForm',
+      field('Full Name','name','text',`value="${esc(profile?.full_name)}"`),
+      'Save Name'
+    )}
+  `),
+
+  help:()=>side(`
+    <h1>Help and Support</h1>
+    <p>Open a category, fill in the boxes and press Generate. A support contact will be added before public launch.</p>
+  `),
+
+  admin:()=>side(isOwner()?`
+    <h1>Owner Admin</h1>
+    <p>Welcome, Owner. Your account has owner access.</p>
+    <p>Use the sections below to access the existing tools in all 17 categories.</p>
+
+    <h2>Customer Management</h2>
+    <label>Search customers<input id="custSearch" type="search"></label>
+    <div class="box scroll">
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Joined</th></tr>
+        </thead>
+        <tbody id="customers"></tbody>
+      </table>
+      ${status}
+    </div>
+
+    ${adminCategories()}
+  `:'<h1>Access denied</h1>')
 };
-const open=['home','features','pricing','about','contact','register','login','owner','privacy','terms','refunds'];
-const old={calculators:'cat-8',utm:'cat-3',calendar:'cat-16',profile:'account'};
+
+const open=[
+  'home','features','pricing','about','contact',
+  'register','login','owner','privacy','terms','refunds'
+];
+
+const old={
+  calculators:'cat-8',
+  utm:'cat-3',
+  calendar:'cat-16',
+  profile:'account'
+};
 
 async function refreshUser(){
- const {data:{session}}=await supabase.auth.getSession();
- user=session?.user||null;profile=null;
- if(user){
-  const {data,error}=await supabase.from('profiles').select('id,full_name,email,role,created_at').eq('id',user.id).maybeSingle();
-  if(!error)profile=data;
- }
- document.querySelectorAll('[data-guest]').forEach(e=>e.hidden=!!user);
- document.querySelectorAll('[data-user]').forEach(e=>e.hidden=!user);
+  const {data:{session}}=await supabase.auth.getSession();
+  user=session?.user||null;
+  profile=null;
+
+  if(user){
+    const {data,error}=await supabase
+      .from('profiles')
+      .select('id,full_name,email,role,created_at')
+      .eq('id',user.id)
+      .maybeSingle();
+
+    if(!error)profile=data;
+  }
+
+  document.querySelectorAll('[data-guest]').forEach(e=>e.hidden=!!user);
+  document.querySelectorAll('[data-user]').forEach(e=>e.hidden=!user);
 }
-const rows=q=>{const b=$('#customers');if(b)b.innerHTML=customers.filter(c=>`${c.full_name} ${c.email}`.toLowerCase().includes(q.toLowerCase())).map(c=>`<tr><td>${esc(c.full_name)}</td><td>${esc(c.email)}</td><td>${esc(new Date(c.created_at).toLocaleDateString())}</td></tr>`).join('')};
+
+const rows=q=>{
+  const b=$('#customers');
+  if(b)b.innerHTML=customers
+    .filter(c=>`${c.full_name} ${c.email}`.toLowerCase().includes(q.toLowerCase()))
+    .map(c=>`
+      <tr>
+        <td>${esc(c.full_name)}</td>
+        <td>${esc(c.email)}</td>
+        <td>${esc(new Date(c.created_at).toLocaleDateString())}</td>
+      </tr>
+    `).join('');
+};
 
 async function show(){
- await refreshUser();
- let route=location.hash.slice(1)||'home';
- route=old[route]||route;
- const cat=/^cat-(\d+)$/.exec(route)?.[1];
- const name=categories[cat];
- if(!name&&!Object.hasOwn(pages,route))route='home';
- if((name||!open.includes(route))&&!user){location.hash='login';return}
- if(user&&(route==='login'||route==='register')){location.hash='app';return}
- main.innerHTML=name?side(`<h1>${name}</h1><p><a href="#app">← All categories</a></p>${renderTools(name)}${soon[cat]?`<p class="mute">Coming Soon: ${soon[cat]}.</p>`:''}`):pages[route]();
- scrollTo(0,0);
- if(route==='admin'&&isOwner()){
-  const {data,error}=await supabase.from('profiles').select('full_name,email,created_at').order('created_at',{ascending:false});
-  if(error)say(error.message);else{customers=data;rows('');say('Total customers: '+data.length)}
- }
+  await refreshUser();
+
+  let route=location.hash.slice(1)||'home';
+  route=old[route]||route;
+
+  const cat=/^cat-(\d+)$/.exec(route)?.[1];
+  const name=categories[cat];
+
+  if(!name&&!Object.hasOwn(pages,route))route='home';
+
+  if((name||!open.includes(route))&&!user){
+    location.hash='login';
+    return;
+  }
+
+  if(user&&(route==='login'||route==='register')){
+    location.hash='app';
+    return;
+  }
+
+  main.innerHTML=name
+    ?side(`
+      <h1>${name}</h1>
+      <p><a href="#app">← All categories</a></p>
+      ${renderTools(name)}
+      ${soon[cat]?`<p class="mute">Additional features planned: ${soon[cat]}.</p>`:''}
+    `)
+    :pages[route]();
+
+  scrollTo(0,0);
+
+  if(route==='admin'&&isOwner()){
+    const {data,error}=await supabase
+      .from('profiles')
+      .select('full_name,email,created_at')
+      .order('created_at',{ascending:false});
+
+    if(error){
+      say(error.message);
+    }else{
+      customers=data||[];
+      rows('');
+      say('Total customers: '+customers.length);
+    }
+  }
 }
 
 initTools(main);
-main.addEventListener('submit',async ev=>{
- const f=ev.target,id=f.getAttribute('id');
- if(!['registerForm','loginForm','ownerForm','profileForm'].includes(id))return;
- ev.preventDefault();
- if(busy)return;
- busy=true;say('Please wait…');
- const v=Object.fromEntries(new FormData(f));
- try{
-  if(id==='registerForm'){
-   const {data,error}=await supabase.auth.signUp({email:v.email.trim(),password:v.password,options:{data:{full_name:v.name.trim()}}});
-   if(error)say(error.message);
-   else if(data.session)location.hash='app';
-   else say('Registration submitted. Check your email for a confirmation link if confirmation is enabled.');
-  }else if(id==='profileForm'){
-   const {data,error}=await supabase.from('profiles').update({full_name:v.name.trim()}).eq('id',user.id).select();
-   say(error?error.message:data.length?'Name saved.':'Name was not saved.');
-  }else{
-   const {error}=await supabase.auth.signInWithPassword({email:v.email.trim(),password:v.password});
-   if(error){say(error.message);return}
-   await refreshUser();
-   if(id==='ownerForm'&&!isOwner()){
-    await supabase.auth.signOut();await refreshUser();
-    say('Access denied. This account does not have the Owner role.');
-   }else location.hash=id==='ownerForm'?'admin':'app';
-  }
- }catch{say('Could not connect. Please try again.')}
- finally{busy=false}
-});
-main.addEventListener('click',async ev=>{
- const b=ev.target.closest('button');if(!b)return;
- if(b.id==='logout'){await supabase.auth.signOut();location.hash='home'}
- if(b.id==='menu'){menuOpen=!menuOpen;b.parentElement.classList.toggle('closed')}
-});
-main.addEventListener('input',ev=>{
- if(ev.target.id==='custSearch')rows(ev.target.value);
- if(ev.target.id==='search'||ev.target.id==='filter')$('#results').innerHTML=renderTools($('#filter').value,$('#search').value);
-});
-main.addEventListener('change',ev=>{if(ev.target.id==='region'){region=Number(ev.target.value);show()}});
 
-const theme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('gmnTheme',t)}catch{}};
-let saved='light';try{saved=localStorage.getItem('gmnTheme')||'light'}catch{}
+main.addEventListener('submit',async ev=>{
+  const f=ev.target;
+  const id=f.getAttribute('id');
+
+  if(!['registerForm','loginForm','ownerForm','profileForm'].includes(id))return;
+
+  ev.preventDefault();
+  if(busy)return;
+
+  busy=true;
+  say('Please wait…');
+
+  const v=Object.fromEntries(new FormData(f));
+
+  try{
+    if(id==='registerForm'){
+      const {data,error}=await supabase.auth.signUp({
+        email:v.email.trim(),
+        password:v.password,
+        options:{data:{full_name:v.name.trim()}}
+      });
+
+      if(error)say(error.message);
+      else if(data.session)location.hash='app';
+      else say('Registration submitted. Check your email for a confirmation link if confirmation is enabled.');
+
+    }else if(id==='profileForm'){
+      const {data,error}=await supabase
+        .from('profiles')
+        .update({full_name:v.name.trim()})
+        .eq('id',user.id)
+        .select();
+
+      say(error?error.message:data.length?'Name saved.':'Name was not saved.');
+
+    }else{
+      const {error}=await supabase.auth.signInWithPassword({
+        email:v.email.trim(),
+        password:v.password
+      });
+
+      if(error){
+        say(error.message);
+        return;
+      }
+
+      await refreshUser();
+
+      if(id==='ownerForm'&&!isOwner()){
+        await supabase.auth.signOut();
+        await refreshUser();
+        say('Access denied. This account does not have the Owner role.');
+      }else{
+        location.hash=id==='ownerForm'?'admin':'app';
+      }
+    }
+  }catch{
+    say('Could not connect. Please try again.');
+  }finally{
+    busy=false;
+  }
+});
+
+main.addEventListener('click',async ev=>{
+  const b=ev.target.closest('button');
+  if(!b)return;
+
+  if(b.id==='logout'){
+    await supabase.auth.signOut();
+    location.hash='home';
+  }
+
+  if(b.id==='menu'){
+    menuOpen=!menuOpen;
+    b.parentElement.classList.toggle('closed');
+  }
+});
+
+main.addEventListener('input',ev=>{
+  if(ev.target.id==='custSearch')rows(ev.target.value);
+
+  if(ev.target.id==='search'||ev.target.id==='filter'){
+    const results=$('#results');
+    if(results)results.innerHTML=renderTools($('#filter').value,$('#search').value);
+  }
+});
+
+main.addEventListener('change',ev=>{
+  if(ev.target.id==='region'){
+    region=Number(ev.target.value);
+    show();
+  }
+});
+
+const theme=t=>{
+  document.documentElement.dataset.theme=t;
+  try{localStorage.setItem('gmnTheme',t)}catch{}
+};
+
+let saved='light';
+try{saved=localStorage.getItem('gmnTheme')||'light'}catch{}
+
 theme(saved);
-$('#theme')?.addEventListener('click',()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+
+$('#theme')?.addEventListener('click',()=>{
+  theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+});
+
 window.addEventListener('hashchange',show);
-supabase.auth.onAuthStateChange((event,session)=>{if(!busy&&event!=='INITIAL_SESSION'&&session?.user?.id!==user?.id)setTimeout(show,0)});
+
+supabase.auth.onAuthStateChange((event,session)=>{
+  if(!busy&&event!=='INITIAL_SESSION'&&session?.user?.id!==user?.id){
+    setTimeout(show,0);
+  }
+});
+
 show();
