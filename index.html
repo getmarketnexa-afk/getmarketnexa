@@ -1,68 +1,58 @@
-
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GetMarketNexa</title>
 <meta name="description" content="GetMarketNexa - All-in-One Digital Marketing Platform">
-
 <style>
-:root{
+:root {
   --bg:#f8faff;
   --card:#fff;
   --ink:#101a3a;
   --mute:#525b7a;
   --line:#dfe4f4;
-  --brand:#4338ca;
-  --teal:#0f766e;
 }
-:root[data-theme=dark]{
+:root[data-theme="dark"] {
   --bg:#081030;
   --card:#121d47;
   --ink:#eef1ff;
   --mute:#b0b9dc;
   --line:#2b3a6b;
-  --teal:#2dd4bf;
   color-scheme:dark;
 }
-*{box-sizing:border-box}
-body{
+* { box-sizing:border-box; }
+body {
   margin:0;
-  background:linear-gradient(180deg,rgba(79,70,229,.1),transparent 500px),var(--bg);
-  min-height:100vh;
+  background:var(--bg);
   color:var(--ink);
   font:16px/1.55 system-ui,sans-serif;
 }
-a{color:inherit}
-header,main,footer{
+a { color:inherit; }
+header,main,footer {
   max-width:1100px;
   margin:auto;
   padding:16px;
 }
-header,nav,.row{
+header,nav,.row {
   display:flex;
   gap:14px;
   flex-wrap:wrap;
   align-items:center;
 }
-header{justify-content:space-between}
-.logo{
-  display:flex;
-  align-items:center;
-  gap:8px;
+header { justify-content:space-between; }
+.logo {
   font-weight:800;
   font-size:1.25rem;
   text-decoration:none;
 }
-nav a{text-decoration:none}
-h1{
+nav a { text-decoration:none; }
+h1 {
   font-size:clamp(1.8rem,5vw,3.1rem);
   line-height:1.12;
-  letter-spacing:-.02em;
 }
-.mute{color:var(--mute)}
-button,.btn{
+.mute { color:var(--mute); }
+button,.btn {
   font:inherit;
   font-weight:600;
   background:linear-gradient(135deg,#4338ca,#0f766e);
@@ -74,12 +64,12 @@ button,.btn{
   text-decoration:none;
   display:inline-block;
 }
-.ghost{
+.ghost {
   background:none;
   color:var(--ink);
   border:1px solid var(--line);
 }
-input,select,textarea{
+input,select,textarea {
   font:inherit;
   width:100%;
   padding:10px;
@@ -88,42 +78,33 @@ input,select,textarea{
   background:var(--bg);
   color:var(--ink);
 }
-label{
-  display:block;
-  margin:10px 0;
-  font-size:.92rem;
-}
-.grid{
+label { display:block; margin:10px 0; }
+.grid {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));
   gap:16px;
   margin:20px 0;
 }
-.box{
+.box {
   background:var(--card);
   border:1px solid var(--line);
   border-radius:14px;
   padding:18px;
   margin-bottom:12px;
-  box-shadow:0 8px 24px rgba(16,26,58,.06);
-  min-width:0;
   overflow-wrap:anywhere;
 }
-.grid>.box{margin:0}
-.box h3{margin-top:0}
-.hero{
+.hero {
   background:linear-gradient(135deg,#0b1537,#312e81 65%,#0f766e);
   color:#fff;
   border-radius:22px;
   padding:clamp(20px,6vw,60px);
 }
-.hero .ghost{color:#fff}
-.app{
+.app {
   display:flex;
   gap:20px;
   align-items:flex-start;
 }
-.side{
+.side {
   display:flex;
   flex-direction:column;
   gap:6px;
@@ -134,53 +115,41 @@ label{
   padding:14px;
   border-radius:16px;
 }
-.side a{
+.side a {
   padding:7px;
   text-decoration:none;
-  border-radius:7px;
 }
-.side a:hover{background:#26346b}
-.side .ghost{color:#fff}
-.side.closed{width:auto}
-.side.closed>:not(#menu){display:none}
-.work{flex:1;min-width:0}
-output{
+.side .ghost { color:#fff; }
+.side.closed { width:auto; }
+.side.closed>:not(#menu) { display:none; }
+.work { flex:1; min-width:0; }
+output {
   display:block;
   font-weight:700;
-  color:var(--teal);
   margin:8px 0;
 }
-footer{
+footer {
   border-top:1px solid var(--line);
   margin-top:40px;
 }
-table{
+table {
   width:100%;
   border-collapse:collapse;
 }
-td,th{
+td,th {
   text-align:left;
   padding:8px;
   border-bottom:1px solid var(--line);
 }
-@media(max-width:650px){
-  .app{flex-direction:column}
-  .side,.work{width:100%}
+@media(max-width:650px) {
+  .app { flex-direction:column; }
+  .side,.work { width:100%; }
 }
 </style>
 </head>
-
 <body>
-
 <header>
-  <a class="logo" href="#home">
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-      <rect x="1" y="1" width="32" height="32" rx="9" fill="#0b1537" stroke="#818cf8"/>
-      <path d="M8 24L15 14L20 19L26 10" fill="none" stroke="#2dd4bf" stroke-width="3"/>
-    </svg>
-    GetMarketNexa
-  </a>
-
+  <a class="logo" href="#home">GetMarketNexa</a>
   <nav>
     <a href="#home">Home</a>
     <a href="#features">Features</a>
@@ -193,25 +162,19 @@ td,th{
     <button class="ghost" id="theme">Light / Dark</button>
   </nav>
 </header>
-
 <main id="main">
   <p>Loading GetMarketNexa...</p>
 </main>
-
 <footer>
-  <p>
-    <strong>GetMarketNexa</strong><br>
-    All-in-One Digital Marketing Platform
-  </p>
+  <p><strong>GetMarketNexa</strong><br>
+  All-in-One Digital Marketing Platform</p>
   <nav>
     <a href="#privacy">Privacy Policy</a>
     <a href="#terms">Terms</a>
     <a href="#refunds">Refund Policy</a>
-    <a href="#owner">Owner Admin</a>
+    <a href="#admin">Owner Admin</a>
   </nav>
 </footer>
-
 <script type="module" src="./app.js"></script>
-
 </body>
 </html>
