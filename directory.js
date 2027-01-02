@@ -3,7 +3,6 @@ export const directory = [
   {name:'Social Media Marketing',description:'Open popular social networks and business tools.',links:[['Facebook','https://www.facebook.com/'],['Meta Business Suite','https://business.facebook.com/'],['Instagram','https://www.instagram.com/'],['YouTube','https://www.youtube.com/'],['YouTube Studio','https://studio.youtube.com/'],['LinkedIn','https://www.linkedin.com/'],['TikTok','https://www.tiktok.com/'],['TikTok for Business','https://www.tiktok.com/business/'],['Pinterest','https://www.pinterest.com/'],['X','https://x.com/']]},
   {name:'Google & Paid Ads',description:'Visit advertising platforms to create and manage campaigns.',links:[['Google Ads','https://ads.google.com/'],['Meta Ads Manager','https://adsmanager.facebook.com/'],['LinkedIn Campaign Manager','https://www.linkedin.com/campaignmanager/'],['TikTok Ads Manager','https://ads.tiktok.com/'],['Pinterest Ads','https://ads.pinterest.com/'],['Microsoft Advertising','https://ads.microsoft.com/']]},
   {name:'WordPress & Website',description:'Build websites, online stores and landing pages.',links:[['WordPress.org','https://wordpress.org/'],['WordPress.com','https://wordpress.com/'],['Wix','https://www.wix.com/'],['Shopify','https://www.shopify.com/'],['Webflow','https://webflow.com/'],['Elementor','https://elementor.com/'],['WooCommerce','https://woocommerce.com/'],['Squarespace','https://www.squarespace.com/']]},
-  {name:'Content Marketing & Writing',description:'Create, edit and organise marketing content.',links:[['ChatGPT','https://chatgpt.com/'],['Google Gemini','https://gemini.google.com/'],['Claude','https://claude.ai/'],['Grammarly','https://www.grammarly.com/'],['Jasper','https://www.jasper.ai/'],['Copy.ai','https://www.copy.ai/'],['Google Docs','https://docs.google.com/']]},
   {name:'Graphic Design',description:'Create social posts, banners, presentations and designs.',links:[['Canva','https://www.canva.com/'],['Adobe Express','https://www.adobe.com/express/'],['Figma','https://www.figma.com/'],['VistaCreate','https://create.vista.com/'],['Adobe Photoshop','https://www.adobe.com/products/photoshop.html']]},
   {name:'Video Marketing',description:'Edit videos and create short-form marketing content.',links:[['CapCut','https://www.capcut.com/'],['VEED','https://www.veed.io/'],['Canva Video','https://www.canva.com/video-editor/'],['Adobe Premiere Pro','https://www.adobe.com/products/premiere.html'],['Descript','https://www.descript.com/']]},
   {name:'Email Marketing',description:'Create email campaigns, newsletters and automations.',links:[['Mailchimp','https://mailchimp.com/'],['Brevo','https://www.brevo.com/'],['HubSpot Marketing','https://www.hubspot.com/products/marketing'],['Constant Contact','https://www.constantcontact.com/'],['MailerLite','https://www.mailerlite.com/']]},
@@ -17,20 +16,19 @@ export const directory = [
   {name:'Landing Pages & Forms',description:'Build landing pages, surveys and lead capture forms.',links:[['Unbounce','https://unbounce.com/'],['Leadpages','https://www.leadpages.com/'],['Typeform','https://www.typeform.com/'],['Jotform','https://www.jotform.com/'],['Google Forms','https://forms.google.com/']]},
   {name:'Affiliate Marketing',description:'Discover affiliate and partner marketing networks.',links:[['impact.com','https://impact.com/'],['PartnerStack','https://partnerstack.com/'],['Awin','https://www.awin.com/'],['CJ Affiliate','https://www.cj.com/'],['Amazon Associates','https://affiliate-program.amazon.in/']]},
   {name:'Freelancer & Agency Management',description:'Plan work, organise projects and collaborate with teams.',links:[['Trello','https://trello.com/'],['Asana','https://asana.com/'],['ClickUp','https://clickup.com/'],['Notion','https://www.notion.so/'],['Monday.com','https://monday.com/']]},
-  {name:'AI Marketing Tools',description:'Explore AI assistants for writing, research and creative work.',links:[['ChatGPT','https://chatgpt.com/'],['Google Gemini','https://gemini.google.com/'],['Claude','https://claude.ai/'],['Perplexity','https://www.perplexity.ai/'],['Microsoft Copilot','https://copilot.microsoft.com/']]},
   {name:'GetMarketNexa Built-in Tools',description:'Use tools available inside this application. More tools will be added and tested over time.',links:[['Open SEO Tools','#cat-2'],['Open Content Studio','#cat-1'],['Open Ads Manager','#cat-3'],['Open Lead CRM','#cat-4'],['Open Marketing Calculators','#cat-8'],['Open Marketing Calendar','#cat-16']]}
 ];
 
-export function renderDirectory(){
+export function renderDirectory({unlocked=false}={}){
   return `<h1>All-in-One Marketing Directory</h1>
-    <p>Choose a section, then click a service to open its website in a new tab. External services have their own accounts, plans and terms.</p>
+    <p>18 Website Sections. ${unlocked?'Your access is active.':'These sections are locked until a paid subscription is verified. Owner Admin has permanent free access.'}</p>
     <div class="grid">${directory.map((section,i)=>`
       <section class="box" id="directory-${i}">
         <h2>${i+1}. ${section.name}</h2>
         <p class="mute">${section.description}</p>
-        <div class="grid">${section.links.map(([name,url])=>url.startsWith('#')
+        ${unlocked?`<div class="grid">${section.links.map(([name,url])=>url.startsWith('#')
           ? `<a class="btn ghost" href="${url}">${name}</a>`
           : `<a class="btn ghost" href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a>`
-        ).join('')}</div>
+        ).join('')}</div>`:'<p class="mute">🔒 Locked — subscribe to unlock this section.</p>'}
       </section>`).join('')}</div>`;
 }
