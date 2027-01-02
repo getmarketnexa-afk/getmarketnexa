@@ -1,6 +1,6 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { categories, renderTools, initTools } from './tools.js';
+import { categories, tools, renderTools, initTools } from './tools.js';
 
 const supabase=createClient(
   'https://pxzvmmvmhfwwlhbgopzr.supabase.co',
@@ -106,9 +106,20 @@ const pages={
   `,
 
   features:()=>`
-    <h1>Features</h1>
-    <p>Tools use templates and calculations, not AI.</p>
-    <div class="grid">${categories.map(c=>box(c,'Available after login.')).join('')}</div>
+    <h1>All 17 Marketing Categories</h1>
+    <p>Explore the available tools in each category. Sign in to open and use them.</p>
+    ${categories.map((c,i)=>`
+      <section class="box">
+        <h2>${i+1}. ${esc(c)}</h2>
+        <ul>
+          ${tools.filter(t=>t[0]===c).map(t=>`<li>${esc(t[1])}</li>`).join('') || '<li>More tools planned for this category</li>'}
+          ${c==='Design Studio'?'<li>Poster Maker</li>':''}
+          ${c==='Lead CRM'?'<li>Lead Tracker</li>':''}
+          ${c==='Agency Client Portal'?'<li>Client Task Tracker</li>':''}
+          ${c==='Smart Marketing Calendar'?'<li>Content Calendar</li>':''}
+        </ul>
+      </section>
+    `).join('')}
   `,
 
   pricing:()=>{
