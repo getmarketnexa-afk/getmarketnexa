@@ -25,6 +25,8 @@ const countryCodes='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE 
 const countryNames=new Intl.DisplayNames(['en'],{type:'region'});
 const countryOptions=countryCodes.map(code=>({code,name:countryNames.of(code)})).sort((a,b)=>a.name.localeCompare(b.name));
 const currencyCodes=(typeof Intl.supportedValuesOf==='function'?Intl.supportedValuesOf('currency'):'AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BRL BSD BTN BWP BYN BZD CAD CDF CHF CLP CNY COP CRC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MXN MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLE SLL SOS SRD SSP STN SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USD UYU UZS VES VND VUV WST XAF XCD XOF XPF YER ZAR ZMW ZWL'.split(' '));
+const countryCurrency={AD:'EUR',AE:'AED',AF:'AFN',AL:'ALL',AM:'AMD',AO:'AOA',AR:'ARS',AU:'AUD',AZ:'AZN',BA:'BAM',BD:'BDT',BG:'BGN',BH:'BHD',BR:'BRL',BY:'BYN',CA:'CAD',CH:'CHF',CL:'CLP',CN:'CNY',CO:'COP',CR:'CRC',CZ:'CZK',DE:'EUR',DK:'DKK',DO:'DOP',DZ:'DZD',EG:'EGP',ES:'EUR',ET:'ETB',FI:'EUR',FJ:'FJD',FR:'EUR',GB:'GBP',GE:'GEL',GH:'GHS',GR:'EUR',HK:'HKD',HR:'EUR',HU:'HUF',ID:'IDR',IE:'EUR',IL:'ILS',IN:'INR',IQ:'IQD',IS:'ISK',IT:'EUR',JM:'JMD',JO:'JOD',JP:'JPY',KE:'KES',KR:'KRW',KW:'KWD',KZ:'KZT',LB:'LBP',LK:'LKR',LT:'EUR',LU:'EUR',LV:'EUR',MA:'MAD',MM:'MMK',MX:'MXN',MY:'MYR',NG:'NGN',NL:'EUR',NO:'NOK',NP:'NPR',NZ:'NZD',OM:'OMR',PE:'PEN',PH:'PHP',PK:'PKR',PL:'PLN',PT:'EUR',QA:'QAR',RO:'RON',RS:'RSD',RU:'RUB',SA:'SAR',SE:'SEK',SG:'SGD',TH:'THB',TR:'TRY',TW:'TWD',TZ:'TZS',UA:'UAH',UG:'UGX',US:'USD',UY:'UYU',UZ:'UZS',VN:'VND',ZA:'ZAR',ZM:'ZMW'}; 
+const defaultCurrencyForCountry=code=>countryCurrency[code]||'USD';
 const currencyNames=new Intl.DisplayNames(['en'],{type:'currency'});
 const currencyOptions=currencyCodes.map(code=>({code,name:currencyNames.of(code)||code})).sort((a,b)=>a.code.localeCompare(b.code));
 const countrySelect=(selected='')=>`<label>Country<select name="country" required><option value="">Select your country</option>${countryOptions.map(c=>`<option value="${c.code}" ${selected===c.code?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`;
@@ -167,7 +169,7 @@ const pages={
       field('Full Name','name','text')+
       field('Email','email','email')+
       countrySelect()+
-      currencySelect()+
+      currencySelect(defaultCurrencyForCountry(''))+
       field('Password','password','password','minlength="8" autocomplete="new-password"'),
       'Create Account'
     )}
@@ -527,6 +529,10 @@ main.addEventListener('input',ev=>{
 });
 
 main.addEventListener('change',ev=>{
+  if(ev.target.matches('select[name="country"]')){
+    const currencyField=ev.target.form?.elements.namedItem('currency');
+    if(currencyField)currencyField.value=defaultCurrencyForCountry(ev.target.value);
+  }
   if(ev.target.id==='region'){
     region=Number(ev.target.value);
     show();
