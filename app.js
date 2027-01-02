@@ -245,6 +245,19 @@ const pages={
     <p>Welcome, Owner. Your account has owner access.</p>
     <p>Use the sections below to access the existing tools in all 17 categories.</p>
 
+    <section class="box" id="owner-purchases">
+      <h2>Customer Purchases &amp; Payments</h2>
+      <p class="mute">View customer plan purchases, payment status, amounts and transaction references. Records appear here after the payment gateway is connected.</p>
+      <p id="purchaseSummary">Payment records not loaded.</p>
+      <button type="button" id="refreshPurchases">Refresh Payment Records</button>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Customer</th><th>Email</th><th>Plan</th><th>Amount</th><th>Status</th><th>Payment date</th><th>Transaction ID</th></tr></thead>
+          <tbody id="purchaseRecords"><tr><td colspan="7">Payment gateway and database setup required.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
     <h2>Customer Management</h2>
     <label>Search customers<input id="custSearch" type="search"></label>
     <div class="box scroll">
@@ -298,6 +311,42 @@ async function refreshUser(){
   document.querySelectorAll('[data-user]').forEach(e=>e.hidden=!user);
 }
 
+const renderPurchaseRows=records=>{
+  const body=$('#purchaseRecords');
+  const summary=$('#purchaseSummary');
+  if(!body)return;
+  const list=records||[];
+  body.innerHTML=list.length?list.map(p=>`
+    <tr>
+      <td>${esc(p.customer_name||'—')}</td>
+      <td>${esc(p.customer_email||'—')}</td>
+      <td>${esc(p.plan_name||'—')}</td>
+      <td>${esc(p.amount)} ${esc((p.currency||'').toUpperCase())}</td>
+      <td>${esc(p.payment_status||'—')}</td>
+      <td>${esc(p.paid_at?new Date(p.paid_at).toLocaleString():'—')}</td>
+      <td>${esc(p.transaction_id||'—')}</td>
+    </tr>
+  `).join(''):'<tr><td colspan="7">No payment records found yet.</td></tr>';
+  if(summary)summary.textContent='Payment records: '+list.length;
+};
+
+async function loadPurchaseRecords(){
+  const body=$('#purchaseRecords');
+  if(!body)return;
+  body.innerHTML='<tr><td colspan="7">Loading payment records…</td></tr>';
+  const {data,error}=await supabase
+    .from('payment_records')
+    .select('customer_name,customer_email,plan_name,amount,currency,payment_status,paid_at,transaction_id')
+    .order('paid_at',{ascending:false});
+  if(error){
+    body.innerHTML='<tr><td colspan="7">Payment database setup is still required. This section is ready, but payment records cannot appear until the payment_records table and payment gateway connection are configured.</td></tr>';
+    const summary=$('#purchaseSummary');
+    if(summary)summary.textContent='Setup required';
+    return;
+  }
+  renderPurchaseRows(data||[]);
+}
+
 const rows=q=>{
   const b=$('#customers');
   if(b)b.innerHTML=customers
@@ -344,6 +393,7 @@ async function show(){
   scrollTo(0,0);
 
   if(route==='admin'&&isOwner()){
+    await loadPurchaseRecords();
     const {data,error}=await supabase
       .from('profiles')
       .select('full_name,email,created_at')
@@ -437,6 +487,8 @@ main.addEventListener('click',async ev=>{
     menuOpen=!menuOpen;
     b.parentElement.classList.toggle('closed');
   }
+
+  if(b.id==='refreshPurchases')loadPurchaseRecords();
 });
 
 main.addEventListener('input',ev=>{
