@@ -29,7 +29,7 @@ const countryCurrency={AD:'EUR',AE:'AED',AF:'AFN',AL:'ALL',AM:'AMD',AO:'AOA',AR:
 const defaultCurrencyForCountry=code=>countryCurrency[code]||'USD';
 const currencyNames=new Intl.DisplayNames(['en'],{type:'currency'});
 const currencyOptions=currencyCodes.map(code=>({code,name:currencyNames.of(code)||code})).sort((a,b)=>a.code.localeCompare(b.code));
-const countrySelect=(selected='')=>`<label>Country<select name="country" required><option value="">Select your country</option>${countryOptions.map(c=>`<option value="${c.code}" ${selected===c.code?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`;
+const countrySelect=(selected='')=>`<div class="country-field"><label>Search country<input type="search" class="country-search" placeholder="Type a country name..." autocomplete="off"></label><label>Country<select name="country" required><option value="">Select your country</option>${countryOptions.map(c=>`<option value="${c.code}" ${selected===c.code?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label></div>`;
 const currencySelect=(selected='')=>`<label>Preferred Currency<select name="currency" required><option value="">Select your currency</option>${currencyOptions.map(c=>`<option value="${c.code}" ${selected===c.code?'selected':''}>${c.code} — ${esc(c.name)}</option>`).join('')}</select></label>`;
 const form=(id,fields,button)=>`<div class="box" style="max-width:450px"><form id="${id}">${fields}<button>${button}</button></form>${status}</div>`;
 const isOwner=()=>profile?.role==='owner'||user?.email?.toLowerCase()==='getmarketnexa@gmail.com';
@@ -520,6 +520,17 @@ main.addEventListener('click',async ev=>{
 });
 
 main.addEventListener('input',ev=>{
+  if(ev.target.matches('.country-search')){
+    const query=ev.target.value.trim().toLowerCase();
+    const select=ev.target.closest('.country-field')?.querySelector('select[name="country"]');
+    if(select){
+      [...select.options].forEach((option,index)=>{
+        if(index===0){option.hidden=false;return;}
+        option.hidden=!!query&&!option.textContent.toLowerCase().includes(query)&&!option.value.toLowerCase().includes(query);
+      });
+      if(select.selectedOptions[0]?.hidden)select.value='';
+    }
+  }
   if(ev.target.id==='custSearch')rows(ev.target.value);
 
   if(ev.target.id==='search'||ev.target.id==='filter'){
@@ -532,6 +543,9 @@ main.addEventListener('change',ev=>{
   if(ev.target.matches('select[name="country"]')){
     const currencyField=ev.target.form?.elements.namedItem('currency');
     if(currencyField)currencyField.value=defaultCurrencyForCountry(ev.target.value);
+    const searchField=ev.target.closest('.country-field')?.querySelector('.country-search');
+    if(searchField)searchField.value='';
+    [...ev.target.options].forEach((option,index)=>{if(index>0)option.hidden=false;});
   }
   if(ev.target.id==='region'){
     region=Number(ev.target.value);
