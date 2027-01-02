@@ -126,7 +126,7 @@ const pages={
         </ul>
       </section>
     `).join('')}
-    <section class="box">\n      ${renderDirectory()}\n    </section>\n  `,
+    <section class="box">\n      <h2>20 Website Sections and Official Websites</h2>\n      ${renderDirectory()}\n    </section>\n  `,
 
   pricing:()=>{
     const p=[
