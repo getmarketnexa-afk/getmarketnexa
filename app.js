@@ -1,6 +1,7 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { categories, tools, renderTools, initTools } from './tools.js';
+import { renderDirectory } from './directory.js';
 
 const supabase=createClient(
   'https://pxzvmmvmhfwwlhbgopzr.supabase.co',
@@ -50,6 +51,7 @@ const cards=()=>`<div class="grid">${categories.map((c,i)=>
 const links=[
   ['app','Dashboard'],
   ['tools','All Smart Tools'],
+  ['directory','20 Website Sections'],
   ['app','17 Categories'],
   ['projects','My Projects'],
   ['saved','Saved Work'],
@@ -96,6 +98,7 @@ const pages={
       <p class="row">
         <a class="btn" href="${user?'#app':'#register'}">${user?'Open Dashboard':'Get Started Free'}</a>
         <a class="btn ghost" href="#features">Explore Features</a>
+        <a class="btn ghost" href="#directory">Open Website Directory</a>
       </p>
     </section>
     <div class="grid">
@@ -105,8 +108,11 @@ const pages={
     </div>
   `,
 
+  directory:()=>renderDirectory(),
+
   features:()=>`
     <h1>All 17 Marketing Categories</h1>
+    <p><a class="btn" href="#directory">Explore 20 Sections and Official Websites</a></p>
     <p>Explore the available tools in each category. Sign in to open and use them.</p>
     ${categories.map((c,i)=>`
       <section class="box">
@@ -256,7 +262,7 @@ const pages={
 };
 
 const open=[
-  'home','features','pricing','about','contact',
+  'home','features','directory','pricing','about','contact',
   'register','login','owner','privacy','terms','refunds'
 ];
 
