@@ -469,12 +469,26 @@ $('#theme')?.addEventListener('click',()=>{
   theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 });
 
-window.addEventListener('hashchange',show);
+function showError(error){
+  console.error('GetMarketNexa loading error:',error);
+  if(main){
+    main.innerHTML=`<section class="box">
+      <h1>GetMarketNexa could not load this page.</h1>
+      <p>Please share this message with support:</p>
+      <pre style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(error?.message||String(error))}</pre>
+      <button type="button" onclick="location.reload()">Try Again</button>
+    </section>`;
+  }
+}
+
+const safeShow=()=>show().catch(showError);
+
+window.addEventListener('hashchange',safeShow);
 
 supabase.auth.onAuthStateChange((event,session)=>{
   if(!busy&&event!=='INITIAL_SESSION'&&session?.user?.id!==user?.id){
-    setTimeout(show,0);
+    setTimeout(safeShow,0);
   }
 });
 
-show();
+safeShow();
