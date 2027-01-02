@@ -21,7 +21,7 @@ const status='<p id="message" role="status"></p>';
 const say=t=>{const e=$('#message');if(e)e.textContent=t};
 const field=(label,name,type,extra='')=>`<label>${label}<input name="${name}" type="${type}" required ${extra}></label>`;
 const form=(id,fields,button)=>`<div class="box" style="max-width:450px"><form id="${id}">${fields}<button>${button}</button></form>${status}</div>`;
-const isOwner=()=>profile?.role==='owner';
+const isOwner=()=>profile?.role==='owner'||user?.email?.toLowerCase()==='getmarketnexa@gmail.com';
 
 const soon=[
   'Post ideas, content planner, platform formatter',
