@@ -224,7 +224,7 @@ const pages={
       <h2>9. Changes to this policy</h2>
       <p>We may update this policy as the application changes. The updated version and its date will be posted on this page.</p>
       <h2>10. Contact</h2>
-      <p>Privacy contact: <strong>[Add your official support email before launch]</strong>.</p>
+      <p>Privacy contact: <strong>getmarketnexa@gmail.com</strong>.</p>
     </article>`,
 
 
@@ -256,7 +256,7 @@ const pages={
       <h2>11. Governing law and disputes</h2>
       <p>Applicable law and dispute-resolution details must be completed for the legal operator of GetMarketNexa before public launch: <strong>[Add the operator's jurisdiction and business contact details]</strong>.</p>
       <h2>12. Contact</h2>
-      <p>Questions about these Terms: <strong>[Add your official support email before launch]</strong>.</p>
+      <p>Questions about these Terms: <strong>getmarketnexa@gmail.com</strong>.</p>
     </article>`,
 
 
@@ -273,7 +273,7 @@ const pages={
       <h2>4. Cancellation</h2>
       <p>Subscription cancellation instructions and the effect of cancellation on continued access will be disclosed before subscriptions are offered. Do not assume that deleting an account automatically cancels a payment mandate or subscription.</p>
       <h2>5. Contact</h2>
-      <p>Refund support: <strong>[Add your official support email before accepting payments]</strong>.</p>
+      <p>Refund support: <strong>getmarketnexa@gmail.com</strong>.</p>
     </article>`,
 
 
