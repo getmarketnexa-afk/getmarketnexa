@@ -51,7 +51,7 @@ const cards=()=>`<div class="grid">${categories.map((c,i)=>
 const links=[
   ['app','Dashboard'],
   ['tools','All Smart Tools'],
-  ['directory','20 Website Sections'],
+  ['directory','18 Website Sections'],
   ['app','17 Categories'],
   ['projects','My Projects'],
   ['saved','Saved Work'],
@@ -108,11 +108,11 @@ const pages={
     </div>
   `,
 
-  directory:()=>renderDirectory(),
+  directory:()=>renderDirectory({unlocked:isOwner()}),
 
   features:()=>`
     <h1>All 17 Marketing Categories</h1>
-    <p><a class="btn" href="#directory">Explore 20 Sections and Official Websites</a></p>
+    <p><a class="btn" href="#directory">Explore 18 Sections and Official Websites</a></p>
     <p>Explore the available tools in each category. Sign in to open and use them.</p>
     ${categories.map((c,i)=>`
       <section class="box">
@@ -126,7 +126,7 @@ const pages={
         </ul>
       </section>
     `).join('')}
-    <section class="box">\n      <h2>20 Website Sections and Official Websites</h2>\n      ${renderDirectory()}\n    </section>\n  `,
+    <section class="box">\n      <h2>18 Website Sections and Official Websites</h2>\n      ${renderDirectory({unlocked:isOwner()})}\n    </section>\n  `,
 
   pricing:()=>{
     const p=[
@@ -260,9 +260,9 @@ const pages={
     ${adminCategories()}
 
     <section class="box" id="owner-website-directory">
-      <h2>Owner Access: All 20 Website Sections</h2>
+      <h2>Owner Access: All 18 Website Sections</h2>
       <p>Owner can open every listed external website and all available built-in tools free of charge. External services may have their own charges.</p>
-      ${renderDirectory()}
+      ${renderDirectory({unlocked:isOwner()})}
     </section>
   `:'<h1>Access denied</h1>')
 };
