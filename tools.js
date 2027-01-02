@@ -34,7 +34,7 @@ export const tools=[
 
 // Saved lists (this browser only). [category, name, storage key, fields as [key,label,type]]
 export const lists=[
-[CRM,'Lead Tracker','gmnLeads',[['title','Lead name'],['note','Phone, email or note'],['status','Status','New,Contacted,Won,Lost'],['date','Follow-up date','date']]],
+[CRM,'Advanced Lead CRM','gmnLeads',[['title','Lead / customer name'],['note','Phone, email or contact notes'],['source','Lead source','Website,Instagram,Facebook,WhatsApp,Google Ads,Referral,LinkedIn,Other'],['value','Estimated deal value'],['status','Pipeline stage','New,Contacted,Qualified,Proposal Sent,Won,Lost'],['date','Next follow-up date','date']]],
 [AGENCY,'Client Task Tracker','gmnClients',[['title','Client name'],['note','Task'],['status','Status','To do,Doing,Waiting for client,Done'],['date','Due date','date']]],
 [CALENDAR,'Content Calendar','gmnPosts',[['title','Post idea'],['date','Date','date'],['platform','Platform','Instagram,Facebook,WhatsApp,LinkedIn,YouTube,X'],['status','Status','Idea,Draft,Ready,Posted by me']]]
 ];
@@ -55,7 +55,7 @@ const poster=`<form data-poster><label>Headline<input name="h" maxlength="24" re
 export function renderTools(category='',query=''){
  const show=(c,n)=>(!category||c===category)&&`${c} ${n}`.toLowerCase().includes(query.toLowerCase());
  let html=tools.map(([c,n,h,f],i)=>show(c,n)?card(c,n,h,`<form data-tool="${i}">${f.map(input).join('')}<button>Generate</button> <button type="reset" class="ghost">Reset</button></form><output></output><button type="button" data-copy hidden>Copy</button>`):'').join('');
- html+=lists.map(([c,n,,f],i)=>show(c,n)?card(c,n,'Saved in this browser only. Do not enter sensitive information.',`<form data-list="${i}"><input type="hidden" name="id">${f.map(([k,l,t])=>`<label>${l}${t&&t!=='date'?`<select name="${k}">${opts(t)}</select>`:`<input name="${k}" type="${t||'text'}" required>`}</label>`).join('')}<button>Save</button> <button type="reset" class="ghost">Reset</button></form><div data-rows="${i}">${rows(i)}</div>`):'').join('');
+ html+=lists.map(([c,n,,f],i)=>show(c,n)?card(c,n,i===0?'Track lead source, deal value, pipeline stage and next follow-up. Saved in this browser only; not synced across devices.':'Saved in this browser only. Do not enter sensitive information.',`<form data-list="${i}"><input type="hidden" name="id">${f.map(([k,l,t])=>`<label>${l}${t&&t!=='date'?`<select name="${k}">${opts(t)}</select>`:`<input name="${k}" type="${t||'text'}" required>`}</label>`).join('')}<button>Save</button> <button type="reset" class="ghost">Reset</button></form><div data-rows="${i}">${rows(i)}</div>`):'').join('');
  if(show(DESIGN,'Poster Maker'))html+=card(DESIGN,'Poster Maker','Make a simple square poster.',poster);
  return html?`<div class="grid">${html}</div>`:'<p>No tools found.</p>';
 }
