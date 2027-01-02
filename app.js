@@ -140,20 +140,24 @@ const pages={
 
   pricing:()=>{
     const p=[
-      ['India (INR)','₹499','₹4,990','₹1,499','₹14,990','₹3,999','₹39,990'],
-      ['International (USD)','$9','$90','$29','$290','$79','$790']
+      ['INR','₹499','₹4,990','₹1,499','₹14,990','₹3,999','₹39,990'],
+      ['USD','$9','$90','$29','$290','$79','$790']
     ];
+    const selected=window.gmnPricingCurrency||'USD';
+    const isInr=selected==='INR';
+    const prices=isInr?p[0]:p[1];
     return `
       <h1>Pricing</h1>
       <p>Proposed prices. Online payments are not connected.</p>
-      <label>Currency
-        <select id="region">
-          ${p.map((x,i)=>`<option value="${i}" ${i===region?'selected':''}>${x[0]}</option>`).join('')}
+      <label>Choose your currency
+        <select id="pricingCurrency">
+          ${currencyOptions.map(c=>`<option value="${c.code}" ${c.code===selected?'selected':''}>${c.code} — ${esc(c.name)}</option>`).join('')}
         </select>
       </label>
+      <p class="mute">${isInr?'Prices are currently shown in Indian Rupees (INR).':'International proposed prices are currently shown in US Dollars (USD). Local-currency conversion and local pricing are not enabled yet.'}</p>
       <div class="grid">
         ${['Starter','Business','Agency'].map((n,i)=>
-          box(n,`${p[region][1+i*2]} per month or ${p[region][2+i*2]} per year`)
+          box(n,`${prices[1+i*2]} per month or ${prices[2+i*2]} per year`)
         ).join('')}
       </div>
     `;
@@ -646,8 +650,8 @@ main.addEventListener('change',ev=>{
     if(searchField)searchField.value='';
     [...ev.target.options].forEach((option,index)=>{if(index>0)option.hidden=false;});
   }
-  if(ev.target.id==='region'){
-    region=Number(ev.target.value);
+  if(ev.target.id==='pricingCurrency'){
+    window.gmnPricingCurrency=ev.target.value;
     show();
   }
 });
