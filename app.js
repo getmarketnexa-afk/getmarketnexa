@@ -29,7 +29,7 @@ const countryCurrency={AD:'EUR',AE:'AED',AF:'AFN',AL:'ALL',AM:'AMD',AO:'AOA',AR:
 const defaultCurrencyForCountry=code=>countryCurrency[code]||'USD';
 const currencyNames=new Intl.DisplayNames(['en'],{type:'currency'});
 const currencyOptions=currencyCodes.map(code=>({code,name:currencyNames.of(code)||code})).sort((a,b)=>a.code.localeCompare(b.code));
-const countrySelect=(selected='')=>`<div class="country-field"><label>Search country<input type="search" class="country-search" list="countrySuggestions" placeholder="Type a country name..." autocomplete="off"></label><datalist id="countrySuggestions">${countryOptions.map(c=>`<option value="${esc(c.name)}"></option>`).join('')}</datalist><label>Country<select name="country" required><option value="">Select your country</option>${countryOptions.map(c=>`<option value="${c.code}" ${selected===c.code?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label></div>`;
+const countrySelect=(selected='')=>`<div class="country-field"><label>Search country<input type="search" class="country-search" placeholder="Type a country name, e.g. India" autocomplete="off"></label><div class="country-suggestions" hidden></div><label>Country<select name="country" required><option value="">Select your country</option>${countryOptions.map(c=>`<option value="${c.code}" ${selected===c.code?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label></div>`;
 const currencySelect=(selected='')=>`<label>Preferred Currency<select name="currency" required><option value="">Select your currency</option>${currencyOptions.map(c=>`<option value="${c.code}" ${selected===c.code?'selected':''}>${c.code} — ${esc(c.name)}</option>`).join('')}</select></label>`;
 const form=(id,fields,button)=>`<div class="box" style="max-width:450px"><form id="${id}">${fields}<button>${button}</button></form>${status}</div>`;
 const isOwner=()=>profile?.role==='owner'||user?.email?.toLowerCase()==='getmarketnexa@gmail.com';
@@ -523,12 +523,11 @@ main.addEventListener('input',ev=>{
   if(ev.target.matches('.country-search')){
     const typed=ev.target.value.trim().toLowerCase();
     const field=ev.target.closest('.country-field');
-    const select=field?.querySelector('select[name="country"]');
-    const match=countryOptions.find(c=>c.name.toLowerCase()===typed||c.code.toLowerCase()===typed);
-    if(match&&select){
-      select.value=match.code;
-      const currencyField=ev.target.form?.elements.namedItem('currency');
-      if(currencyField)currencyField.value=defaultCurrencyForCountry(match.code);
+    const list=field?.querySelector('.country-suggestions');
+    if(list){
+      const matches=typed?countryOptions.filter(c=>c.name.toLowerCase().includes(typed)||c.code.toLowerCase()===typed).slice(0,8):[];
+      list.innerHTML=matches.map(c=>`<button type="button" class="country-suggestion" data-country="${c.code}">${esc(c.name)}</button>`).join('');
+      list.hidden=matches.length===0;
     }
   }
   if(ev.target.id==='custSearch')rows(ev.target.value);
@@ -537,6 +536,21 @@ main.addEventListener('input',ev=>{
     const results=$('#results');
     if(results)results.innerHTML=renderTools($('#filter').value,$('#search').value);
   }
+});
+
+main.addEventListener('click',ev=>{
+  const choice=ev.target.closest('.country-suggestion');
+  if(!choice)return;
+  const field=choice.closest('.country-field');
+  const input=field?.querySelector('.country-search');
+  const select=field?.querySelector('select[name="country"]');
+  if(!select)return;
+  select.value=choice.dataset.country;
+  if(input)input.value=countryOptions.find(c=>c.code===choice.dataset.country)?.name||'';
+  const currencyField=select.form?.elements.namedItem('currency');
+  if(currencyField)currencyField.value=defaultCurrencyForCountry(choice.dataset.country);
+  const list=field.querySelector('.country-suggestions');
+  if(list){list.hidden=true;list.innerHTML='';}
 });
 
 main.addEventListener('change',ev=>{
