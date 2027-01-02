@@ -159,7 +159,16 @@ const pages={
     `;
   },
 
-  about:()=>`<h1>About</h1><p>GetMarketNexa provides simple marketing tools for businesses, freelancers and agencies.</p>`,
+  about:()=>`
+    <article class="policy">
+      <h1>About GetMarketNexa</h1>
+      <p>GetMarketNexa is an all-in-one digital marketing platform designed to make everyday marketing work simpler and more organised. It brings useful tools and resources together in one place, so freelancers, small businesses and marketing agencies can plan their work, create content, improve their online presence and manage marketing activities more easily.</p>
+      <p>With GetMarketNexa, users can explore tools for social media, content creation, search engine optimisation (SEO), advertising, lead management, email marketing, campaign planning, marketing calculations and more. The goal is to help users save time, stay organised and make more informed marketing decisions without having to switch between many different websites.</p>
+      <p>GetMarketNexa is being developed step by step, with a focus on practical tools, a simple experience and useful features for people at different stages of their digital marketing journey.</p>
+      <h2>Created by</h2>
+      <p><strong>Dheeraj Kumar Kanjikar</strong></p>
+      <p>Founder and Creator of GetMarketNexa</p>
+    </article>`,
 
   contact:()=>`<h1>Contact</h1><p>Contact details will be published before the public launch.</p>`,
 
