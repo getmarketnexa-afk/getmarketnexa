@@ -27,8 +27,8 @@ const countryOptions=countryCodes.map(code=>({code,name:countryNames.of(code)}))
 const currencyCodes=(typeof Intl.supportedValuesOf==='function'?Intl.supportedValuesOf('currency'):'AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BRL BSD BTN BWP BYN BZD CAD CDF CHF CLP CNY COP CRC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MXN MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN QAR RON RSD RUB RWF SAR SBD SCR SDG SEK SGD SHP SLE SLL SOS SRD SSP STN SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USD UYU UZS VES VND VUV WST XAF XCD XOF XPF YER ZAR ZMW ZWL'.split(' '));
 const currencyNames=new Intl.DisplayNames(['en'],{type:'currency'});
 const currencyOptions=currencyCodes.map(code=>({code,name:currencyNames.of(code)||code})).sort((a,b)=>a.code.localeCompare(b.code));
-const countrySelect=()=>`<label>Country<select name="country" required><option value="">Select your country</option>${countryOptions.map(c=>`<option value="${c.code}">${esc(c.name)}</option>`).join('')}</select></label>`;
-const currencySelect=()=>`<label>Preferred Currency<select name="currency" required><option value="">Select your currency</option>${currencyOptions.map(c=>`<option value="${c.code}">${c.code} — ${esc(c.name)}</option>`).join('')}</select></label>`;
+const countrySelect=(selected='')=>`<label>Country<select name="country" required><option value="">Select your country</option>${countryOptions.map(c=>`<option value="${c.code}" ${selected===c.code?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`;
+const currencySelect=(selected='')=>`<label>Preferred Currency<select name="currency" required><option value="">Select your currency</option>${currencyOptions.map(c=>`<option value="${c.code}" ${selected===c.code?'selected':''}>${c.code} — ${esc(c.name)}</option>`).join('')}</select></label>`;
 const form=(id,fields,button)=>`<div class="box" style="max-width:450px"><form id="${id}">${fields}<button>${button}</button></form>${status}</div>`;
 const isOwner=()=>profile?.role==='owner'||user?.email?.toLowerCase()==='getmarketnexa@gmail.com';
 
@@ -240,7 +240,7 @@ const pages={
     <h1>My Account</h1>
     <p>Email: ${esc(user.email)}</p>
     ${form('profileForm',
-      field('Full Name','name','text',`value="${esc(profile?.full_name)}"`),
+      field('Full Name','name','text',`value="${esc(profile?.full_name)}"`)+countrySelect(profile?.country||user.user_metadata?.country||'')+currencySelect(profile?.currency||user.user_metadata?.currency||''),
       'Save Name'
     )}
   `),
@@ -273,7 +273,7 @@ const pages={
     <div class="box scroll">
       <table>
         <thead>
-          <tr><th>Name</th><th>Email</th><th>Joined</th></tr>
+          <tr><th>Name</th><th>Email</th><th>Country</th><th>Currency</th><th>Joined</th></tr>
         </thead>
         <tbody id="customers"></tbody>
       </table>
@@ -310,7 +310,7 @@ async function refreshUser(){
   if(user){
     const {data,error}=await supabase
       .from('profiles')
-      .select('id,full_name,email,role,created_at')
+      .select('id,full_name,email,role,created_at,country,currency')
       .eq('id',user.id)
       .maybeSingle();
 
@@ -365,6 +365,8 @@ const rows=q=>{
       <tr>
         <td>${esc(c.full_name)}</td>
         <td>${esc(c.email)}</td>
+        <td>${esc(c.country||'—')}</td>
+        <td>${esc(c.currency||'—')}</td>
         <td>${esc(new Date(c.created_at).toLocaleDateString())}</td>
       </tr>
     `).join('');
@@ -406,7 +408,7 @@ async function show(){
     await loadPurchaseRecords();
     const {data,error}=await supabase
       .from('profiles')
-      .select('full_name,email,created_at')
+      .select('full_name,email,created_at,country,currency')
       .order('created_at',{ascending:false});
 
     if(error){
@@ -450,11 +452,11 @@ main.addEventListener('submit',async ev=>{
     }else if(id==='profileForm'){
       const {data,error}=await supabase
         .from('profiles')
-        .update({full_name:v.name.trim()})
+        .update({full_name:v.name.trim(),country:v.country,currency:v.currency})
         .eq('id',user.id)
         .select();
 
-      say(error?error.message:data.length?'Name saved.':'Name was not saved.');
+      if(error)say(error.message);else if(data?.length){profile={...profile,...data[0]};say('Name, country and preferred currency saved.');}else say('Details were not saved. Please check your profile update policy.');
 
     }else{
       const {error}=await supabase.auth.signInWithPassword({
@@ -468,6 +470,20 @@ main.addEventListener('submit',async ev=>{
       }
 
       await refreshUser();
+
+      if(user&&!isOwner()){
+        const country=user.user_metadata?.country;
+        const currency=user.user_metadata?.currency;
+        if(country||currency){
+          const {data:updatedProfile,error:profileError}=await supabase
+            .from('profiles')
+            .update({country:country||profile?.country||null,currency:currency||profile?.currency||null})
+            .eq('id',user.id)
+            .select('id,full_name,email,role,created_at,country,currency')
+            .maybeSingle();
+          if(!profileError&&updatedProfile)profile=updatedProfile;
+        }
+      }
 
       if(id==='ownerForm'&&!isOwner()){
         await supabase.auth.signOut();
