@@ -126,7 +126,7 @@ const pages={
         </ul>
       </section>
     `).join('')}
-  `,
+    <section class="box">\n      ${renderDirectory()}\n    </section>\n  `,
 
   pricing:()=>{
     const p=[
@@ -258,6 +258,12 @@ const pages={
     </div>
 
     ${adminCategories()}
+
+    <section class="box" id="owner-website-directory">
+      <h2>Owner Access: All 20 Website Sections</h2>
+      <p>Owner can open every listed external website and all available built-in tools free of charge. External services may have their own charges.</p>
+      ${renderDirectory()}
+    </section>
   `:'<h1>Access denied</h1>')
 };
 
